@@ -32,7 +32,7 @@
     {
       "id": 4,
       "nombre": "Getafe-Racing",
-      "pronostico": "1X2",
+      "pronostico": "1X",
       "c1": 2.05,
       "cX": 3,
       "c2": 4.1,
@@ -129,6 +129,10 @@
       "esReducido": true
     }
   ],
+  "pleno15": {
+    "local": "At.Msdrid",
+    "visitante": "Villarreal"
+  },
   "filtrosPulsables": {
     "basesZ1": [
       3,

@@ -344,6 +344,7 @@ input {
         </div>
     </div>
 
+
     <div>
         <span style="color: #38bdf8; font-size: 0.9em; font-weight: bold; display: block; margin-bottom: 8px;">DIFÍCILES:</span>
         <div id="btns-e8d" style="display: flex; gap: 4px; flex-wrap: wrap;">
@@ -358,6 +359,21 @@ input {
             <button class="btn-f" onclick="this.classList.toggle('active')">8</button>
         </div>
     </div>
+    <!-- PANEL VISUAL DE FALLOS PERMITIDOS EN FIJOS -->
+<div class="tarjeta-panel t-orange" id="panel-fallos-elige8" style="margin-top: 4px;">
+    <h3 style="color: #fb923c; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #2d3d52; padding-bottom: 3px; font-weight: bold; margin: 0 0 6px 0;">
+        Fallos Permitidos (Fijos E8)
+    </h3>
+    <div class="teclado-numeros" id="teclado-fallos-fijos" style="display: flex; gap: 4px;">
+        <button class="num-btn active" onclick="seleccionarFalloVisual(0)">0</button>
+        <button class="num-btn" onclick="seleccionarFalloVisual(1)">1</button>
+        <button class="num-btn" onclick="seleccionarFalloVisual(2)">2</button>
+        <button class="num-btn" onclick="seleccionarFalloVisual(3)">3</button>
+        <button class="num-btn" onclick="seleccionarFalloVisual(4)">4</button>
+        <button class="num-btn" onclick="seleccionarFalloVisual(5)">5</button>
+        <button class="num-btn" onclick="seleccionarFalloVisual(6)">6</button>
+    </div>
+</div>
 </div>
 
     <!-- Escrutinio -->
@@ -511,6 +527,39 @@ input {
 
 
 <script>
+
+// Variable global para almacenar los fallos seleccionados visualmente (0 por defecto)
+let fallosPermitidosSeleccionados = 0;
+
+function seleccionarFalloVisual(numeroFallos) {
+    fallosPermitidosSeleccionados = numeroFallos;
+    console.log("Margen de error configurado en fijos: " + numeroFallos + " fallos.");
+    
+    // Desactivar visualmente todos los botones del panel de fallos
+    const contenedor = document.getElementById("teclado-fallos-fijos");
+    if (contenedor) {
+        const botones = contenedor.getElementsByClassName("num-btn");
+        for (let btn of botones) {
+            btn.classList.remove("active");
+            // Estilos CSS rápidos en línea para asegurar que combine con tu entorno oscuro
+            btn.style.background = "#243042";
+            btn.style.color = "#cbd5e1";
+            btn.style.borderColor = "#3b4f6c";
+        }
+        
+        // Activar únicamente el botón pulsado por el usuario
+        const botonPulsado = botones[numeroFallos];
+        if (botonPulsado) {
+            botonPulsado.classList.add("active");
+            botonPulsado.style.background = "#38bdf8"; // Azul iluminado
+            botonPulsado.style.color = "#0f172a";
+            botonPulsado.style.borderColor = "#0284c7";
+        }
+    }
+}
+
+
+
     let apuestasPremiadasGuardadas = [];
     let validas = [], idx = 0;
 
@@ -1040,7 +1089,6 @@ function irA(n) {
 
 // 1. GENERAR: Lógica corregida para procesar todas las columnas
 async function generarApp(esModoE8) {
-    // 1. Intentamos ejecutar la lógica con seguridad
     try {
         modoE8Actual = esModoE8;
         console.log("Iniciando: " + (esModoE8 ? "Generación Elige 8" : "Generación Quiniela"));
@@ -1058,42 +1106,107 @@ async function generarApp(esModoE8) {
         }
 
         if (esModoE8) {
-            // --- MODO ELIGE 8: GENERACIÓN TOTAL (SIN REDUCCIÓN) ---
+            // --- MODO ELIGE 8 DINÁMICO ADAPTATIVO CON CONTROL VISUAL DE FALLOS ---
             const partidosE8 = matriz.filter(p => p.esE8);
-            if (partidosE8.length === 0) {
-                alert("Marca los partidos del Elige 8 con el check.");
+            if (partidosE8.length < 8) {
+                alert("Debes marcar al menos 8 partidos con el check azul.");
                 return;
             }
 
-            let univE8 = [[]];
+            // Calcular dinámicamente los huecos según los partidos que marques (11 checks -> 3 huecos)
+            const huecosMovilesNecesarios = partidosE8.length - 8;
+
+            // 1. Desarrollar el universo base de signos de los partidos seleccionados
+            let univE8Signos = [[]];
             for (let p of partidosE8) {
                 let n = [];
-                for (let c of univE8) {
-                    for (let s of p.s) n.push([...c, s]);
+                for (let c of univE8Signos) {
+                    for (let s of p.s) n.push([...c, { id: p.id, signo: s, sBase: p.sBase, sDif: p.sDif, pronoOriginal: p.s }]);
                 }
-                univE8 = n;
-                if (univE8.length > 50000) univE8 = univE8.slice(0, 50000); 
+                univE8Signos = n;
+                if (univE8Signos.length > 50000) univE8Signos = univE8Signos.slice(0, 50000); 
             }
 
+            // 2. Generar las combinaciones de posiciones para repartir los huecos móviles
+            let plantillasDeHuecosIdx = [];
+            function generarPlantillasHuecos(arrayActual, start) {
+                if (arrayActual.length === huecosMovilesNecesarios) {
+                    plantillasDeHuecosIdx.push([...arrayActual]);
+                    return;
+                }
+                for (let i = start; i < partidosE8.length; i++) {
+                    arrayActual.push(i);
+                    generarPlantillasHuecos(arrayActual, i + 1);
+                    arrayActual.pop();
+                }
+            }
+            generarPlantillasHuecos([], 0);
+
+            // Capturar los filtros superiores nativos de tu programa (Bases y Difíciles)
             const getS = id => new Set(Array.from(document.getElementById(id).querySelectorAll('.btn-f.active')).map(b => parseInt(b.innerText)));
             const fE8 = { b: getS('btns-e8b'), d: getS('btns-e8d') };
 
-            let filtradasE8 = univE8.filter(colE8 => {
-                let nB = 0, nD = 0;
-                colE8.forEach((signo, idx) => {
-                    if (signo === partidosE8[idx].sBase) nB++;
-                    else if (signo === partidosE8[idx].sDif) nD++;
+            let poolCandidatasFinales = [];
+
+            // 3. Cruzar los signos, inyectar huecos "_" y aplicar la criba visual
+            univE8Signos.forEach(columnaSignos => {
+                plantillasDeHuecosIdx.forEach(indicesHuecos => {
+                    
+                    let nB = 0, nD = 0, fallosEnFijos = 0;
+                    
+                    // Clonamos el bloque de signos generados para esta apuesta
+                    let mapeoApuesta = columnaSignos.map(item => item.signo);
+                    
+                    // Inyectamos dinámicamente los huecos "_" móviles en sus posiciones
+                    indicesHuecos.forEach(idx => {
+                        mapeoApuesta[idx] = "_";
+                    });
+                    
+                    // Evaluar criterios sobre las celdas que quedaron activas (sin guion bajo)
+                   // Evaluar criterios sobre las celdas que quedaron activas (sin guion bajo)
+columnaSignos.forEach((item, idx) => {
+    let signoFinal = mapeoApuesta[idx];
+    if (signoFinal !== "_") {
+        if (signoFinal === item.sBase) nB++;
+        else if (signoFinal === item.sDif) nD++;
+        
+        // CORRECCIÓN DE TEXTO LIMPIO: Compara el carácter [0] del array del pronóstico original
+        if (item.pronoOriginal.length === 1 && signoFinal !== item.pronoOriginal[0]) {
+            fallosEnFijos++;
+        }
+    }
+});
+
+
+                    // FILTRO 1: Validar de forma adaptativa contra tus teclados numéricos superiores de Bases y Difíciles
+                    let pasaFiltrosBotones = (fE8.b.size === 0 || fE8.b.has(nB)) && (fE8.d.size === 0 || fE8.d.has(nD));
+                    if (!pasaFiltrosBotones) return;
+
+                    // FILTRO 2: 🛠️ SE CONECTA AL PANEL VISUAL DE BOTONES (0 A 6 FALLOS)
+                    // Si los fallos cometidos en esta apuesta son exactamente menores o iguales a lo pulsado, se guarda
+                    if (fallosEnFijos <= fallosPermitidosSeleccionados) {
+                        let col14Construida = new Array(14).fill("_");
+                        
+                        // Rellenar las casillas de los partidos que sí tenían el check azul
+                        partidosE8.forEach((p, idx) => {
+                            col14Construida[p.id - 1] = mapeoApuesta[idx];
+                        });
+                        
+                        // Los partidos que dejaste sin check azul quedan fijos como hueco "_" de manera limpia
+                        matriz.forEach(p => {
+                            if (!p.esE8) col14Construida[p.id - 1] = "_";
+                        });
+                        
+                        poolCandidatasFinales.push(col14Construida);
+                    }
                 });
-                return (fE8.b.size === 0 || fE8.b.has(nB)) && (fE8.d.size === 0 || fE8.d.has(nD));
             });
 
-            // Rellenamos los partidos del 1 al 6 con tu pronóstico
-            validas = filtradasE8.map(colE8 => {
-                let col14 = new Array(14);
-                partidosE8.forEach((p, idx) => { col14[p.id - 1] = colE8[idx]; });
-                matriz.forEach(p => {
-                    if (!p.esE8) col14[p.id - 1] = p.s[0]; // Coge el primer signo del pronóstico
-                });
+            // Eliminar duplicaciones de combinaciones redundantes de la caché
+            let candidatosUnicosStr = Array.from(new Set(poolCandidatasFinales.map(arr => arr.join(""))));
+            
+            validas = candidatosUnicosStr.map(str => {
+                let col14 = str.split("");
                 return col14.map((s, i) => ({ id: i + 1, s: s }));
             });
 
@@ -1112,7 +1225,6 @@ async function generarApp(esModoE8) {
             const obj = parseInt(document.getElementById('selReduccion').value) || 13;
             const pct = parseFloat(document.getElementById('rangePct').value) || 47;
             
-            // Motor de reducción limitado a 74 apuestas
             let resRed = [];
             let pool = [...univTotal];
             let cubiertas = new Uint8Array(univTotal.length);
@@ -1121,7 +1233,7 @@ async function generarApp(esModoE8) {
 
             while (totalC < meta && pool.length > 0 && resRed.length < 500) {
                 let rIdx = Math.floor(Math.random() * pool.length);
-                let elegida = pool.splice(rIdx, 1)[0];
+                let elegida = pool.splice(rIdx, 1);
                 resRed.push(elegida);
                 for (let j = 0; j < univTotal.length; j++) {
                     if (cubiertas[j] === 0) {
@@ -1134,7 +1246,7 @@ async function generarApp(esModoE8) {
             validas = resRed.map(col => col.map((s, i) => ({ id: i + 1, s: s })));
         }
 
-        // Actualizar UI
+        // Actualizar UI e inyectar el escrutador de tu programa
         document.getElementById('stFiltrado').innerText = validas.length;
         idx = 0;
         if (typeof pitar === 'function') pitar();
@@ -1143,9 +1255,10 @@ async function generarApp(esModoE8) {
     } catch (err) {
         console.error("Error en generarApp:", err);
     }
-      document.getElementById('stFiltrado').innerText = validas.length;
+    document.getElementById('stFiltrado').innerText = validas.length;
     if (typeof calcularCoberturaE8 === 'function') calcularCoberturaE8();
 }
+
 
 
 

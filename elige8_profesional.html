@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiniela & Elige 8 - Sistema Adaptativo Pro</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #141b25; color: #cbd5e1; margin: 0; padding: 12px; font-size: 11px; }
+        .dashboard-layout { display: flex; flex-direction: column; gap: 10px; max-width: 1300px; margin: 0 auto; }
+        .top-navbar { display: flex; align-items: center; gap: 8px; background: #1c2635; padding: 6px 12px; border-radius: 6px; border: 1px solid #2d3d52; height: 38px; box-sizing: border-box; }
+        .btn-nav { border: none; padding: 4px 12px; font-size: 10px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; color: white; height: 24px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .btn-blue { background: #007acc; } .btn-green { background: #22c55e; } .btn-gray { background: #475569; }
+        .grid-paneles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .tarjeta-panel { background: #1c2635; border: 1px solid #2d3d52; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+        .tarjeta-panel h3 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 1px solid #2d3d52; padding-bottom: 3px; font-weight: bold; color: #fb923c; }
+        .teclado-numeros { display: flex; gap: 4px; flex-wrap: wrap; }
+        .num-btn { background: #243042; color: #cbd5e1; border: 1px solid #3b4f6c; width: 22px; height: 22px; border-radius: 3px; font-weight: bold; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .num-btn.active { background: #38bdf8; color: #0f172a; border-color: #0284c7; }
+        .tarjeta-boleto { background: #1c2635; border: 1px solid #2d3d52; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+        .cabecera-boleto { display: flex; align-items: center; background: #141b25; padding: 4px 6px; font-weight: bold; color: #94a3b8; border-radius: 4px; text-align: center; gap: 6px; font-size: 10px; height: 24px; box-sizing: border-box; }
+        .fila-partido-pro { display: flex; align-items: center; background: #243042; padding: 2px 6px; border-radius: 4px; border: 1px solid #2d3d52; gap: 6px; height: 28px; box-sizing: border-box; }
+        .cell-p { width: 16px; font-weight: bold; color: #38bdf8; text-align: center; }
+        .cell-chk { width: 16px; display: flex; align-items: center; justify-content: center; }
+        .cell-equipos { flex: 2; font-weight: bold; font-size: 11px; color: #ffffff; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .select-pro { background: #141b25; color: white; border: 1px solid #3b4f6c; padding: 1px; font-size: 11px; font-weight: bold; border-radius: 4px; width: 65px; text-align: center; height: 20px; }
+        .input-cuota { background: #141b25; color: #38bdf8; border: 1px solid #3b4f6c; width: 38px; text-align: center; font-size: 10px; border-radius: 3px; height: 18px; font-weight: bold; }
+        .cell-info-cuota { width: 35px; background: #141b25; border: 1px solid #2d3d52; text-align: center; font-weight: bold; border-radius: 4px; padding: 2px 0; font-size: 10px; }
+        .tabla-contenedor { max-height: 350px; overflow-y: auto; border: 1px solid #2d3d52; border-radius: 4px; background: #1c2635; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #2d3d52; font-family: monospace; font-size: 11px; color: #cbd5e1; }
+        th { background-color: #141b25; color: #38bdf8; position: sticky; top: 0; z-index: 10; }
+        .val-destacado { font-weight: bold; color: #22c55e; font-size: 14px; }
+        .filtro-grupo { display: flex; align-items: center; gap: 4px; justify-content: space-between; }
+        .filtro-grupo label { font-size: 9px; color: #94a3b8; text-transform: uppercase; }
+        .filtro-input { background: #141b25; color: white; border: 1px solid #3b4f6c; padding: 2px; border-radius: 4px; font-weight: bold; width: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="dashboard-layout">
+    <div class="top-navbar">
+        <span style="font-weight: bold; font-size: 12px; color: #38bdf8;">⚙️ MOTOR ELIGE 8 DYNAMIC PRO</span>
+        <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+            <button class="btn-nav btn-gray" onclick="document.getElementById('fileInput').click()">📂 Abrir Archivo</button>
+            <input type="file" id="fileInput" accept=".json" style="display:none" onchange="cargarArchivo(event)">
+            <button class="btn-nav btn-gray" onclick="guardarArchivo()">💾 Guardar Archivo</button>
+            <span style="margin-left: 10px;">Apuestas Filtradas: <span id="stFiltrado" class="val-destacado">0</span></span>
+            <button class="btn-nav btn-blue" onclick="calcularCombinacionE8()">1. Calcular Elige 8</button>
+        </div>
+    </div>
+
+    <div class="grid-paneles">
+        <div class="tarjeta-panel">
+            <h3>Fallos Permitidos (Fijos E8)</h3>
+            <div class="teclado-numeros" id="teclado-fallos-fijos">
+                <button class="num-btn active" onclick="seleccionarFalloVisual(0)">0</button>
+                <button class="num-btn" onclick="seleccionarFalloVisual(1)">1</button>
+                <button class="num-btn" onclick="seleccionarFalloVisual(2)">2</button>
+                <button class="num-btn" onclick="seleccionarFalloVisual(3)">3</button>
+                <button class="num-btn" onclick="seleccionarFalloVisual(4)">4</button>
+                <button class="num-btn" onclick="seleccionarFalloVisual(5)">5</button>
+                <button class="num-btn" onclick="seleccionarFalloVisual(6)">6</button>
+            </div>
+        </div>
+        <div class="tarjeta-panel">
+            <h3>Filtros Unos Totales (E8)</h3>
+            <div style="display:flex; gap: 4px; flex-direction:column;">
+                <div class="filtro-grupo">
+                    <label>Mínimo Unos:</label>
+                    <input type="number" id="minUnosInput" value="3" min="0" max="8" class="filtro-input">
+                </div>
+                <div class="filtro-grupo">
+                    <label>Máximo Unos:</label>
+                    <input type="number" id="maxUnosInput" value="8" min="0" max="8" class="filtro-input">
+                </div>
+            </div>
+        </div>
+        <div class="tarjeta-panel">
+            <h3>Filtros Avanzados (E8 Marcados)</h3>
+            <div style="display:flex; gap: 4px; flex-direction:column;">
+                <div class="filtro-grupo">
+                    <label>Bases (Mín - Máx):</label>
+                    <div style="display:flex; gap:2px;">
+                        <input type="number" id="minBasesE8" value="2" min="0" max="8" class="filtro-input" style="width:30px;">
+                        <input type="number" id="maxBasesE8" value="8" min="0" max="8" class="filtro-input" style="width:30px;">
+                    </div>
+                </div>
+                <div class="filtro-grupo">
+                    <label>Difíciles (Mín - Máx):</label>
+                    <div style="display:flex; gap:2px;">
+                        <input type="number" id="minDifE8" value="0" min="0" max="8" class="filtro-input" style="width:30px;">
+                        <input type="number" id="maxDifE8" value="4" min="0" max="8" class="filtro-input" style="width:30px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+                      <div class="tarjeta-panel">
+            <h3>Escrutador Interactivo</h3>
+            <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+                <input type="text" id="columnaGanadoraInput" value="11111111111111" maxlength="14" style="font-family:monospace; font-size:11px; font-weight:bold; background:#141b25; color:#22c55e; border:1px solid #3b4f6c; padding:4px; text-align:center; border-radius:4px; width:110px;">
+                <button class="btn-nav" style="background:#a16207;" onclick="escrutarApuestasCalculadas()">Escrutar</button>
+            </div>
+            <!-- Contenedor con las dos líneas de estadísticas: Quiniela Completa y Elige 8 -->
+            <div id="statsGanadora" style="font-family:monospace; font-size:10px; font-weight:bold; margin-top:4px; background:#141b25; padding:6px; border-radius:4px; border: 1px solid #2d3d52; display:none; flex-direction:column; gap:4px;">
+                <div style="text-align:left; border-bottom: 1px solid #2d3d52; padding-bottom:2px; color:#cbd5e1; font-size:9px; text-transform:uppercase;">Toda la Quiniela:</div>
+                <div style="text-align:center;">
+                    <span style="color:#38bdf8;" id="sgUnos">U: 0</span> | 
+                    <span style="color:#22c55e;" id="sgBases">B: 0</span> | 
+                    <span style="color:#fb923c;" id="sgDif">D: 0</span>
+                </div>
+                <div style="text-align:left; border-bottom: 1px solid #2d3d52; padding-top:2px; padding-bottom:2px; color:#fb923c; font-size:9px; text-transform:uppercase;">Solo Marcados E8:</div>
+                <div style="text-align:center;">
+                    <span style="color:#38bdf8;" id="sge8Unos">U: 0</span> | 
+                    <span style="color:#22c55e;" id="sge8Bases">B: 0</span> | 
+                    <span style="color:#fb923c;" id="sge8Dif">D: 0</span>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="tarjeta-boleto">
+        <div class="cabecera-boleto">
+            <div class="cell-p">#</div>
+            <div class="cell-chk">E8</div>
+            <div style="flex: 2; text-align: left; padding-left: 4px;">Partido / Equipos</div>
+            <div style="width: 140px; text-align: center; color:#38bdf8;">Cuotas (1 - X - 2)</div>
+            <div style="width: 80px; text-align: center; color:#e2e8f0;">Pronóstico</div>
+            <div class="cell-info-cuota" style="width:40px; color:#22c55e;">Base</div>
+            <div class="cell-info-cuota" style="width:40px; color:#fb923c;">Difícil</div>
+        </div>
+        <div id="contenedor-partidos"></div>
+    </div>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 60px; text-align: center;">Apuesta</th>
+                    <th style="text-align: center; color: #fb923c;">Desarrollo Completo Elige 8</th>
+                    <th style="width: 80px; text-align: center;">Fijos Pinados</th>
+                    <th style="width: 80px; text-align: center;">Unos E8</th>
+                    <th style="width: 80px; text-align: center;">Bases E8</th>
+                    <th style="width: 80px; text-align: center;">Difíciles E8</th>
+                    <th style="width: 100px; text-align: center;">Estatus E8</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+<td colspan="7" style="text-align:center; color:#64748b;">Pulsa 'Calcular Elige 8'
+    <script>
+const nombresDefecto = ["Athletic de Bilbao-Sevilla","Valencia-Celta","Español-Real Madrid","Getafe-Racing","Elche-Barcelona","Osasuna-Levante","Málaga-Deportivo","Oviedo-Leganés","Ceuta-Las Palmas","Eldense-Cádiz","Eibar-Valladolid","Castellón-Sabadell","Sporting-Burgos","Tenerife-Almería"];
+
+// Matriz de cuotas por defecto iniciales para cada uno de los 14 partidos [Signo 1, Signo X, Signo 2]
+const cuotasDefecto = [
+    [1.80, 3.40, 4.50], [2.10, 3.10, 3.60], [5.20, 3.90, 1.60], [2.00, 3.20, 4.00], [6.50, 4.50, 1.45],
+    [1.95, 3.30, 4.10], [1.70, 3.50, 5.00], [2.25, 3.00, 3.40], [3.90, 3.20, 2.05], [2.50, 3.10, 2.90],
+    [2.10, 3.20, 3.60], [2.30, 3.10, 3.20], [1.85, 3.30, 4.50], [2.20, 3.10, 3.40]
+];
+
+let fallosPermitidosGlobal = 0;
+let apuestasGeneradas = [];
+
+// Genera visualmente los 14 partidos con sus cuotas y selectores de combinaciones simples, dobles y triples
+function inicializarBoleto() {
+    const contenedor = document.getElementById("contenedor-partidos");
+    contenedor.innerHTML = "";
+    for (let i = 0; i < 14; i++) {
+        let checkInicial = (i < 10) ? "checked" : "";
+        let pronoInicial = "1";
+        if (i === 1) pronoInicial = "1X2"; 
+        if (i === 3) pronoInicial = "1X";  
+        if (i === 9) pronoInicial = "1X";  
+
+        const c = cuotasDefecto[i];
+
+        contenedor.innerHTML += `
+            <div class="fila-partido-pro">
+                <div class="cell-p">${i + 1}</div>
+                <div class="cell-chk"><input type="checkbox" id="e8_${i}" ${checkInicial}></div>
+                <div class="cell-equipos">${nombresDefecto[i]}</div>
+                <div style="display:flex; gap:4px; align-items:center; width:140px; justify-content:center;">
+                    <input type="number" step="0.1" id="c1_${i}" value="${c[0]}" class="input-cuota" onchange="recalcularCuotasPartido(${i})">
+                    <input type="number" step="0.1" id="cX_${i}" value="${c[1]}" class="input-cuota" onchange="recalcularCuotasPartido(${i})">
+                    <input type="number" step="0.1" id="c2_${i}" value="${c[2]}" class="input-cuota" onchange="recalcularCuotasPartido(${i})">
+                </div>
+                <div style="width: 80px; display:flex; justify-content:center;">
+                    <select id="pro_${i}" class="select-pro">
+                        <option value="1" ${pronoInicial==="1"?'selected':''}>1</option>
+                        <option value="X" ${pronoInicial==="X"?'selected':''}>X</option>
+                        <option value="2" ${pronoInicial==="2"?'selected':''}>2</option>
+                        <option value="1X" ${pronoInicial==="1X"?'selected':''}>1X</option>
+                        <option value="X2" ${pronoInicial==="X2"?'selected':''}>X2</option>
+                        <option value="12" ${pronoInicial==="12"?'selected':''}>12</option>
+                        <option value="1X2" ${pronoInicial==="1X2"?'selected':''}>1X2</option>
+                    </select>
+                </div>
+                <div class="cell-info-cuota" style="color:#22c55e; width:40px;" id="base_${i}">-</div>
+                <div class="cell-info-cuota" style="color:#fb923c; width:40px;" id="dif_${i}">-</div>
+            </div>
+        `;
+        recalcularCuotasPartido(i);
+    }
+}
+
+// Analiza los valores de las cuotas numéricas para asignar automáticamente cuál es Base y cuál es Difícil
+function recalcularCuotasPartido(i) {
+    const c1 = parseFloat(document.getElementById(`c1_${i}`).value) || 99;
+    const cX = parseFloat(document.getElementById(`cX_${i}`).value) || 99;
+    const c2 = parseFloat(document.getElementById(`c2_${i}`).value) || 99;
+
+    const opciones = [
+        { signo: "1", valor: c1 },
+        { signo: "X", valor: cX },
+        { signo: "2", valor: c2 }
+    ];
+
+    // Ordenamos de menor a mayor cuota
+    const asc = [...opciones].sort((a, b) => a.valor - b.valor);
+    // Ordenamos de mayor a menor cuota
+    const desc = [...opciones].sort((a, b) => b.valor - a.valor);
+
+    document.getElementById(`base_${i}`).innerText = asc[0].signo;
+    document.getElementById(`dif_${i}`).innerText = desc[0].signo;
+}
+
+function seleccionarFalloVisual(num) {
+    fallosPermitidosGlobal = num;
+    const btns = document.getElementById("teclado-fallos-fijos").getElementsByClassName("num-btn");
+    for (let b of btns) b.classList.remove("active");
+    btns[num].classList.add("active");
+}
+// Variable global para almacenar los totales acumulados por cada columna vertical
+let totalesVerticalesPartidos = Array(14).fill(null).map(() => ({ unos: 0, equis: 0, doses: 0 }));
+
+function calcularCombinacionE8() {
+    const matriz = [];
+    let contadorChecks = 0;
+
+    for (let i = 0; i < 14; i++) {
+        const checked = document.getElementById(`e8_${i}`).checked;
+        const rawProno = document.getElementById(`pro_${i}`).value;
+        // CORRECCIÓN: Guardamos la cadena de texto original (ej: "1", "1X") para medir su longitud real
+        const valueProno = rawProno.toUpperCase().match(/[1X2]/g) || ["1"];
+        const sBase = document.getElementById(`base_${i}`).innerText.trim();
+        const sDif = document.getElementById(`dif_${i}`).innerText.trim();
+        
+        if (checked) contadorChecks++;
+        matriz.push({ idx: i, esE8: checked, prono: valueProno, pronoTexto: rawProno, base: sBase, dif: sDif });
+    }
+
+    if (contadorChecks < 8) {
+        alert("¡Error! Tienes que marcar al menos 8 partidos con el check azul.");
+        return;
+    }
+
+    const huecosRequeridos = contadorChecks - 8;
+    const partidosSeleccionados = matriz.filter(p => p.esE8);
+
+    let universoSignosE8 = [[]];
+    for (let p of partidosSeleccionados) {
+        let temp = [];
+        for (let comb of universoSignosE8) {
+            for (let signo of p.prono) {
+                temp.push([...comb, { idxOriginal: p.idx, s: signo, pronoOriginal: p.prono, pronoTextoOriginal: p.pronoTexto, baseOriginal: p.base, difOriginal: p.dif }]);
+            }
+        }
+        universoSignosE8 = temp;
+    }
+
+    let combinacionesDeHuecos = [];
+    function permutarHuecos(arr, start) {
+        if (arr.length === huecosRequeridos) {
+            combinacionesDeHuecos.push([...arr]);
+            return;
+        }
+        for (let i = start; i < partidosSeleccionados.length; i++) {
+            arr.push(i);
+            permutarHuecos(arr, i + 1);
+            arr.pop();
+        }
+    }
+    permutarHuecos([], 0);
+
+    let listadoApuestasFiltradas = [];
+    const minUnos = parseInt(document.getElementById("minUnosInput").value) || 0;
+    const maxUnos = parseInt(document.getElementById("maxUnosInput").value) || 8;
+    const minBases = parseInt(document.getElementById("minBasesE8").value) || 0;
+    const maxBases = parseInt(document.getElementById("maxBasesE8").value) || 8;
+    const minDif = parseInt(document.getElementById("minDifE8").value) || 0;
+    const maxDif = parseInt(document.getElementById("maxDifE8").value) || 8;
+
+    universoSignosE8.forEach(colSignos => {
+        combinacionesDeHuecos.forEach(indicesDeHueco => {
+            
+            let fallosEnFijos = 0;
+            let unosEnEstaCombinacion = 0;
+            let basesE8 = 0;
+            let difE8 = 0;
+            
+            let hileraApuesta = colSignos.map(item => item.s);
+
+            indicesDeHueco.forEach(idH => {
+                hileraApuesta[idH] = "_";
+            });
+
+            colSignos.forEach((item, posicionInterna) => {
+                let signoFinal = hileraApuesta[posicionInterna];
+                if (signoFinal !== "_") {
+                    if (signoFinal === "1") unosEnEstaCombinacion++;
+                    if (signoFinal === item.baseOriginal) basesE8++;
+                    if (signoFinal === item.difOriginal) difE8++;
+
+                    // CORRECCIÓN: Comparamos usando la longitud del texto guardado para identificar los Fijos Puros
+                    if (item.pronoTextoOriginal.length === 1 && signoFinal !== item.pronoTextoOriginal) {
+                        fallosEnFijos++;
+                    }
+                }
+            });
+
+            if (unosEnEstaCombinacion < minUnos || unosEnEstaCombinacion > maxUnos) return;
+            if (basesE8 < minBases || basesE8 > maxBases) return;
+            if (difE8 < minDif || difE8 > maxDif) return;
+
+            if (fallosEnFijos <= fallosPermitidosGlobal) {
+                let columna14Plana = new Array(14).fill("_");
+                partidosSeleccionados.forEach((p, idx) => {
+                    columna14Plana[p.idx] = hileraApuesta[idx];
+                });
+                
+                matriz.forEach(p => {
+                    if (!p.esE8) columna14Plana[p.idx] = "_";
+                });
+
+                listadoApuestasFiltradas.push({
+                    columna: columna14Plana,
+                    fallos: fallosEnFijos,
+                    unos: unosEnEstaCombinacion,
+                    bases: basesE8,
+                    dif: difE8
+                });
+            }
+        });
+    });
+
+    let unicasMap = new Map();
+    listadoApuestasFiltradas.forEach(item => {
+        let clave = item.columna.join("");
+        if (!unicasMap.has(clave)) unicasMap.set(clave, item);
+    });
+    apuestasGeneradas = Array.from(unicasMap.values());
+
+    // RECALCULAR CONTADORES VERTICALES POR COLUMNA
+    totalesVerticalesPartidos = Array(14).fill(null).map(() => ({ unos: 0, equis: 0, doses: 0 }));
+    apuestasGeneradas.forEach(ap => {
+        ap.columna.forEach((signo, idx) => {
+            if (signo === "1") totalesVerticalesPartidos[idx].unos++;
+            if (signo === "X") totalesVerticalesPartidos[idx].equis++;
+            if (signo === "2") totalesVerticalesPartidos[idx].doses++;
+        });
+    });
+
+    document.getElementById("stFiltrado").innerText = apuestasGeneradas.length;
+    renderizarTablaResultados(new Array(14).fill("")); 
+}
+// Dibuja las apuestas filtradas aplicando colores y tamaño grande (15px) tanto a los signos como a los totales de la cabecera
+// Dibuja las apuestas filtradas aplicando colores y tamaño grande (15px) tanto a los signos como a los totales de la cabecera
+function renderizarTablaResultados(colGanadora) {
+    const tbody = document.getElementById("cuerpoTabla");
+    tbody.innerHTML = "";
+
+    // INYECTAR RECUENTOS VERTICALES EN LA CABECERA CON TAMAÑO GRANDE (15px)
+    let stringCabeceraTotales = totalesVerticalesPartidos.map((tot) => {
+        return `<div style="flex:1; text-align:center; min-width:14px; font-size:15px; font-family:monospace; background:#141b25; border-radius:4px; padding:4px 0; border:1px solid #2d3d52; margin:0 1px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; font-weight:900;">
+            <div style="color:#38bdf8;">${tot.unos}</div>
+            <div style="color:#cbd5e1;">${tot.equis}</div>
+            <div style="color:#fb923c;">${tot.doses}</div>
+        </div>`;
+    }).join("");
+
+    const thContenedor = document.getElementById("thContenedorDesarrollo") || document.querySelector("th:nth-child(2)");
+    if (thContenedor) {
+        thContenedor.id = "thContenedorDesarrollo";
+        thContenedor.innerHTML = `
+            <div style="text-align:center; color:#fb923c; margin-bottom:6px; font-weight:bold; font-size:11px;">Desarrollo Completo Elige 8</div>
+            <div style="display:flex; width:100%; justify-content:space-between; box-sizing:border-box; padding:0 20px;">${stringCabeceraTotales}</div>
+        `;
+    }
+
+    if (apuestasGeneradas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#ef4444; font-weight:bold;">0 combinaciones. Modifica los filtros o la botonera de fallos.</td></tr>`;
+        return;
+    }
+
+    let htmlBuffer = [];
+    apuestasGeneradas.forEach((ap, i) => {
+        let aciertosE8 = 0;
+
+        let basesBoleto = [];
+        let difBoleto = [];
+        for (let p = 0; p < 14; p++) {
+            basesBoleto.push(document.getElementById(`base_${p}`).innerText.trim());
+            difBoleto.push(document.getElementById(`dif_${p}`).innerText.trim());
+        }
+
+        let strCol = ap.columna.map((s, idx) => {
+            if (s === '_') {
+                return `<div style="flex:1; text-align:center; min-width:14px; font-weight:bold; color:#4b5563; font-size:15px;">_</div>`;
+            }
+            
+            let colorSigno = '#ffffff'; 
+            
+            if (s === basesBoleto[idx]) {
+                colorSigno = '#22c55e'; 
+            } else if (s === difBoleto[idx]) {
+                colorSigno = '#ef4444'; 
+            }
+
+            return `<div style="flex:1; text-align:center; min-width:14px; font-weight:900; color:${colorSigno}; font-size:15px;">${s}</div>`;
+        }).join("");
+
+        ap.columna.forEach((signo, idx) => {
+            if (signo !== "_" && colGanadora[idx] !== "" && signo === colGanadora[idx]) {
+                aciertosE8++;
+            }
+        });
+        
+        let esFiltroEscrutadoActivo = colGanadora.join("").length === 14;
+        let estiloTr = (esFiltroEscrutadoActivo && aciertosE8 === 8) ? 'style="background-color: #14532d; color: #4ade80;"' : '';
+        let textoEstatus = (esFiltroEscrutadoActivo && aciertosE8 === 8) ? '<b>🏆 ¡8 Premiada!</b>' : (esFiltroEscrutadoActivo ? `${aciertosE8} / 8` : '-');
+
+        htmlBuffer.push(`
+            <tr ${estiloTr}>
+                <td style="text-align:center; font-weight:bold; color:#38bdf8;">#${i + 1}</td>
+                <td style="padding:6px 0; background:#1c2635;"><div style="display:flex; width:100%; justify-content:space-between; box-sizing:border-box; padding:0 20px;">${strCol}</div></td>
+                <td style="text-align:center; color:#ef4444;">${ap.fallos} F.</td>
+                <td style="text-align:center; color:#38bdf8;">${ap.unos} U.</td>
+                <td style="text-align:center; color:#22c55e;">${ap.bases} B.</td>
+                <td style="text-align:center; color:#fb923c;">${ap.dif} D.</td>
+                <td style="text-align:center; font-weight:bold;">${textoEstatus}</td>
+            </tr>
+        `);
+    });
+    tbody.innerHTML = htmlBuffer.join("");
+}
+
+// Comprueba los aciertos, ORDENA de mayor a menor y calcula los Unos, Bases y Difíciles de la combinación introducida
+// Comprueba los aciertos, ordena de mayor a menor y desglosa estadísticas generales y de Elige 8
+function escrutarApuestasCalculadas() {
+    let ganStr = document.getElementById("columnaGanadoraInput").value.trim().toUpperCase();
+    if (ganStr.length !== 14 || !/^[1X2]+$/.test(ganStr)) {
+        alert("Introduce una columna ganadora válida de 14 signos (Solo 1, X, 2).");
+        return;
+    }
+    
+    const colGanadoraCampos = ganStr.split("");
+
+    // Contadores para los 14 partidos totales
+    let unosGanadora = 0;
+    let basesGanadora = 0;
+    let difGanadora = 0;
+
+    // Contadores exclusivos para los partidos con check activo en Elige 8
+    let unosE8Ganadora = 0;
+    let basesE8Ganadora = 0;
+    let difE8Ganadora = 0;
+
+    for (let p = 0; p < 14; p++) {
+        let signoGanador = colGanadoraCampos[p];
+        let basePartido = document.getElementById(`base_${p}`).innerText.trim();
+        let difPartido = document.getElementById(`dif_${p}`).innerText.trim();
+        let tieneCheckE8 = document.getElementById(`e8_${p}`).checked;
+
+        // 1. Estadísticas de Toda la Quiniela
+        if (signoGanador === "1") unosGanadora++;
+        if (signoGanador === basePartido) basesGanadora++;
+        if (signoGanador === difPartido) difGanadora++;
+
+        // 2. Estadísticas de Solo los Marcados en Elige 8
+        if (tieneCheckE8) {
+            if (signoGanador === "1") unosE8Ganadora++;
+            if (signoGanador === basePartido) basesE8Ganadora++;
+            if (signoGanador === difPartido) difE8Ganadora++;
+        }
+    }
+
+    // Inyectar los valores en sus casilleros correspondientes
+    document.getElementById("sgUnos").innerText = `U: ${unosGanadora}`;
+    document.getElementById("sgBases").innerText = `B: ${basesGanadora}`;
+    document.getElementById("sgDif").innerText = `D: ${difGanadora}`;
+
+    document.getElementById("sge8Unos").innerText = `U: ${unosE8Ganadora}`;
+    document.getElementById("sge8Bases").innerText = `B: ${basesE8Ganadora}`;
+    document.getElementById("sge8Dif").innerText = `D: ${difE8Ganadora}`;
+
+    // Mostrar el panel completo cambiándolo a modo flex estructurado
+    document.getElementById("statsGanadora").style.display = "flex";
+
+    // Procesar aciertos de apuestas y ordenar
+    apuestasGeneradas.forEach(ap => {
+        let aciertosE8 = 0;
+        ap.columna.forEach((signo, idx) => {
+            if (signo !== "_" && colGanadoraCampos[idx] !== "" && signo === colGanadoraCampos[idx]) {
+                aciertosE8++;
+            }
+        });
+        ap.aciertosTemporales = aciertosE8;
+    });
+
+    apuestasGeneradas.sort((a, b) => b.aciertosTemporales - a.aciertosTemporales);
+    renderizarTablaResultados(colGanadoraCampos);
+}
+
+
+// GESTIÓN JSON: Guardar configuración
+// GESTIÓN JSON: Guarda absolutamente TODOS los datos de la mesa de trabajo, filtros y estadísticas
+function guardarArchivo() {
+    const config = {
+        filtros: {
+            fallosPermitidos: fallosPermitidosGlobal,
+            minUnos: document.getElementById("minUnosInput").value,
+            maxUnos: document.getElementById("maxUnosInput").value,
+            minBases: document.getElementById("minBasesE8").value,
+            maxBases: document.getElementById("maxBasesE8").value,
+            minDif: document.getElementById("minDifE8").value,
+            maxDif: document.getElementById("maxDifE8").value,
+            ganadora: document.getElementById("columnaGanadoraInput").value,
+            // Guardamos si el panel de estadísticas del escrutador estaba abierto
+            statsVisibles: document.getElementById("statsGanadora").style.display
+        },
+        partidos: []
+    };
+
+    for (let i = 0; i < 14; i++) {
+        config.partidos.push({
+            e8: document.getElementById(`e8_${i}`).checked,
+            c1: document.getElementById(`c1_${i}`).value,
+            cX: document.getElementById(`cX_${i}`).value,
+            c2: document.getElementById(`c2_${i}`).value,
+            prono: document.getElementById(`pro_${i}`).value
+        });
+    }
+
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(config, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", "config_quiniela_pro.json");
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+}
+
+// GESTIÓN JSON: Abre el archivo y restaura TODOS los inputs, cuotas, desgloses, checks y cálculos en pantalla
+function cargarArchivo(event) {
+    const input = event.target;
+    const reader = new FileReader();
+    
+    reader.onload = function() {
+        try {
+            const config = JSON.parse(reader.result);
+            
+            // 1. Restaurar todos los filtros de control del panel superior
+            if(config.filtros) {
+                seleccionarFalloVisual(config.filtros.fallosPermitidos || 0);
+                document.getElementById("minUnosInput").value = config.filtros.minUnos || 3;
+                document.getElementById("maxUnosInput").value = config.filtros.maxUnos || 8;
+                document.getElementById("minBasesE8").value = config.filtros.minBases || 2;
+                document.getElementById("maxBasesE8").value = config.filtros.maxBases || 8;
+                document.getElementById("minDifE8").value = config.filtros.minDif || 0;
+                document.getElementById("maxDifE8").value = config.filtros.maxDif || 4;
+                document.getElementById("columnaGanadoraInput").value = config.filtros.ganadora || "11111111111111";
+            }
+
+            // 2. Restaurar todos los valores del boleto: checks, cuotas, selectores y recalcular Bases/Difíciles
+            if(config.partidos && config.partidos.length === 14) {
+                for(let i=0; i<14; i++) {
+                    const p = config.partidos[i];
+                    document.getElementById(`e8_${i}`).checked = p.e8;
+                    document.getElementById(`c1_${i}`).value = p.c1;
+                    document.getElementById(`cX_${i}`).value = p.cX;
+                    document.getElementById(`c2_${i}`).value = p.c2;
+                    document.getElementById(`pro_${i}`).value = p.prono;
+                    
+                    // Forzamos al motor a recalcular las bases y difíciles visuales basándose en las cuotas importadas
+                    recalcularCuotasPartido(i);
+                }
+            }
+
+            // 3. Forzar el recálculo automático de la combinación y el escrutinio para pintar la tabla entera de nuevo
+            calcularCombinacionE8();
+            
+            // Si el archivo tenía una columna ganadora escrutada y estadísticas visibles, las volvemos a calcular e imprimir
+            if(config.filtros && config.filtros.statsVisibles && config.filtros.statsVisibles !== "none") {
+                escrutarApuestasCalculadas();
+            }
+
+            alert("¡Sesión y datos restaurados al 100% con éxito!");
+        } catch (e) {
+            alert("Error al procesar el archivo JSON.");
+        }
+    };
+    
+    if(input.files && input.files[0]) {
+        reader.readAsText(input.files[0]);
+    }
+}
+
+
+window.onload = inicializarBoleto;
+</script>
+</body>
+</html>
