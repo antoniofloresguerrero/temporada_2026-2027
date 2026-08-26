@@ -92,28 +92,47 @@
                 </div>
             </div>
         </div>
-                      <div class="tarjeta-panel">
+               <div class="tarjeta-panel" style="gap: 4px;">
             <h3>Escrutador Interactivo</h3>
-            <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+            <div style="display:flex; gap:6px; align-items:center; margin-top:2px;">
                 <input type="text" id="columnaGanadoraInput" value="11111111111111" maxlength="14" style="font-family:monospace; font-size:11px; font-weight:bold; background:#141b25; color:#22c55e; border:1px solid #3b4f6c; padding:4px; text-align:center; border-radius:4px; width:110px;">
                 <button class="btn-nav" style="background:#a16207;" onclick="escrutarApuestasCalculadas()">Escrutar</button>
             </div>
-            <!-- Contenedor con las dos líneas de estadísticas: Quiniela Completa y Elige 8 -->
-            <div id="statsGanadora" style="font-family:monospace; font-size:10px; font-weight:bold; margin-top:4px; background:#141b25; padding:6px; border-radius:4px; border: 1px solid #2d3d52; display:none; flex-direction:column; gap:4px;">
-                <div style="text-align:left; border-bottom: 1px solid #2d3d52; padding-bottom:2px; color:#cbd5e1; font-size:9px; text-transform:uppercase;">Toda la Quiniela:</div>
-                <div style="text-align:center;">
-                    <span style="color:#38bdf8;" id="sgUnos">U: 0</span> | 
-                    <span style="color:#22c55e;" id="sgBases">B: 0</span> | 
-                    <span style="color:#fb923c;" id="sgDif">D: 0</span>
+            
+            <!-- Contenedor Principal de Estadísticas y Escrutinio -->
+            <div id="statsGanadora" style="font-family:monospace; font-size:10px; font-weight:bold; margin-top:4px; background:#141b25; padding:6px; border-radius:4px; border: 1px solid #2d3d52; display:none; flex-direction:column; gap:6px;">
+                <!-- SECCIÓN: Análisis de Signos de la Combinación Introducida -->
+                <div style="display: flex; flex-direction: column; gap: 3px; background: #1c2635; padding: 4px; border-radius: 4px;">
+                    <div style="color:#cbd5e1; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-bottom:1px;">Signos Quiniela:</div>
+                    <div style="text-align:center;"><span style="color:#38bdf8;" id="sgUnos">U: 0</span> | <span style="color:#22c55e;" id="sgBases">B: 0</span> | <span style="color:#fb923c;" id="sgDif">D: 0</span></div>
+                    <div style="color:#fb923c; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-top:2px; padding-bottom:1px;">Signos Elige 8 Marcados:</div>
+                    <div style="text-align:center;"><span style="color:#38bdf8;" id="sge8Unos">U: 0</span> | <span style="color:#22c55e;" id="sge8Bases">B: 0</span> | <span style="color:#fb923c;" id="sge8Dif">D: 0</span></div>
                 </div>
-                <div style="text-align:left; border-bottom: 1px solid #2d3d52; padding-top:2px; padding-bottom:2px; color:#fb923c; font-size:9px; text-transform:uppercase;">Solo Marcados E8:</div>
-                <div style="text-align:center;">
-                    <span style="color:#38bdf8;" id="sge8Unos">U: 0</span> | 
-                    <span style="color:#22c55e;" id="sge8Bases">B: 0</span> | 
-                    <span style="color:#fb923c;" id="sge8Dif">D: 0</span>
+
+                <!-- SECCIÓN: CUADRO DE PREMIOS (CONTADORES DE ACIERTOS) -->
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <!-- Escrutinio Quiniela Completa -->
+                    <div style="color:#cbd5e1; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-bottom:1px;">Premios Quiniela:</div>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 9px;">
+                        <div><div style="color:#64748b; font-size:14px;">14</div><div id="pq14"  style="color:#22c55e;font-size:14px;">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">13</div><div id="pq13"  style="font-size:14px">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">12</div><div id="pq12"  style="font-size:14px">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">11</div><div id="pq11"  style="font-size:14px">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">10</div><div id="pq10"  style="font-size:14px">0</div></div>
+                    </div>
+                    <!-- Escrutinio Elige 8 -->
+                    <div style="color:#fb923c; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-top:2px; padding-bottom:1px;">Premios Elige 8:</div>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 9px;">
+                        <div><div style="color:#64748b; font-size:14px;">8</div><div id="pe8" style="color:#eab308; font-size:14px;font-weight:bold;">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">7</div><div id="pe7"  style="font-size:14px">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">6</div><div id="pe6"  style="font-size:14px">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">5</div><div id="pe5"  style="font-size:14px">0</div></div>
+                        <div><div style="color:#64748b; font-size:14px;">4</div><div id="pe4"  style="font-size:14px">0</div></div>
+                    </div>
                 </div>
             </div>
         </div>
+
 
 
     </div>
@@ -144,6 +163,7 @@
                     <th style="width: 100px; text-align: center;">Estatus E8</th>
                 </tr>
             </thead>
+           
             <tbody id="cuerpoTabla">
 <td colspan="7" style="text-align:center; color:#64748b;">Pulsa 'Calcular Elige 8'
     <script>
@@ -368,13 +388,17 @@ function renderizarTablaResultados(colGanadora) {
     tbody.innerHTML = "";
 
     // INYECTAR RECUENTOS VERTICALES EN LA CABECERA CON TAMAÑO GRANDE (15px)
-    let stringCabeceraTotales = totalesVerticalesPartidos.map((tot) => {
+       // INYECTAR RECUENTOS VERTICALES EN LA CABECERA CON NÚMERO DE PARTIDO (1 al 14)
+    let stringCabeceraTotales = totalesVerticalesPartidos.map((tot, idx) => {
         return `<div style="flex:1; text-align:center; min-width:14px; font-size:15px; font-family:monospace; background:#141b25; border-radius:4px; padding:4px 0; border:1px solid #2d3d52; margin:0 1px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; font-weight:900;">
+            <!-- Número de columna del partido -->
+            <div style="color:#94a3b8; font-size:15px; border-bottom:1px solid #2d3d52; width:100%; padding-bottom:1px; margin-bottom:2px;">${idx + 1}</div>
             <div style="color:#38bdf8;">${tot.unos}</div>
             <div style="color:#cbd5e1;">${tot.equis}</div>
             <div style="color:#fb923c;">${tot.doses}</div>
         </div>`;
     }).join("");
+
 
     const thContenedor = document.getElementById("thContenedorDesarrollo") || document.querySelector("th:nth-child(2)");
     if (thContenedor) {
@@ -442,8 +466,7 @@ function renderizarTablaResultados(colGanadora) {
     tbody.innerHTML = htmlBuffer.join("");
 }
 
-// Comprueba los aciertos, ORDENA de mayor a menor y calcula los Unos, Bases y Difíciles de la combinación introducida
-// Comprueba los aciertos, ordena de mayor a menor y desglosa estadísticas generales y de Elige 8
+// Comprueba aciertos, clasifica en los contadores de premios de Quiniela y Elige 8, y ordena de mayor a menor premio
 function escrutarApuestasCalculadas() {
     let ganStr = document.getElementById("columnaGanadoraInput").value.trim().toUpperCase();
     if (ganStr.length !== 14 || !/^[1X2]+$/.test(ganStr)) {
@@ -453,15 +476,9 @@ function escrutarApuestasCalculadas() {
     
     const colGanadoraCampos = ganStr.split("");
 
-    // Contadores para los 14 partidos totales
-    let unosGanadora = 0;
-    let basesGanadora = 0;
-    let difGanadora = 0;
-
-    // Contadores exclusivos para los partidos con check activo en Elige 8
-    let unosE8Ganadora = 0;
-    let basesE8Ganadora = 0;
-    let difE8Ganadora = 0;
+    // 1. Contadores de Signos (Columna Ganadora)
+    let unosGanadora = 0; let basesGanadora = 0; let difGanadora = 0;
+    let unosE8Ganadora = 0; let basesE8Ganadora = 0; let difE8Ganadora = 0;
 
     for (let p = 0; p < 14; p++) {
         let signoGanador = colGanadoraCampos[p];
@@ -469,12 +486,10 @@ function escrutarApuestasCalculadas() {
         let difPartido = document.getElementById(`dif_${p}`).innerText.trim();
         let tieneCheckE8 = document.getElementById(`e8_${p}`).checked;
 
-        // 1. Estadísticas de Toda la Quiniela
         if (signoGanador === "1") unosGanadora++;
         if (signoGanador === basePartido) basesGanadora++;
         if (signoGanador === difPartido) difGanadora++;
 
-        // 2. Estadísticas de Solo los Marcados en Elige 8
         if (tieneCheckE8) {
             if (signoGanador === "1") unosE8Ganadora++;
             if (signoGanador === basePartido) basesE8Ganadora++;
@@ -482,35 +497,67 @@ function escrutarApuestasCalculadas() {
         }
     }
 
-    // Inyectar los valores en sus casilleros correspondientes
     document.getElementById("sgUnos").innerText = `U: ${unosGanadora}`;
     document.getElementById("sgBases").innerText = `B: ${basesGanadora}`;
     document.getElementById("sgDif").innerText = `D: ${difGanadora}`;
-
     document.getElementById("sge8Unos").innerText = `U: ${unosE8Ganadora}`;
     document.getElementById("sge8Bases").innerText = `B: ${basesE8Ganadora}`;
     document.getElementById("sge8Dif").innerText = `D: ${difE8Ganadora}`;
 
-    // Mostrar el panel completo cambiándolo a modo flex estructurado
-    document.getElementById("statsGanadora").style.display = "flex";
+    // 2. Inicialización de contadores de aciertos / categorías de premios
+    let contadoresQuiniela = { 14: 0, 13: 0, 12: 0, 11: 0, 10: 0 };
+    let contadoresElige8 = { 8: 0, 7: 0, 6: 0, 5: 0, 4: 0 };
 
-    // Procesar aciertos de apuestas y ordenar
+    // 3. Evaluar cada apuesta generada para clasificarla en su categoría correspondiente
     apuestasGeneradas.forEach(ap => {
-        let aciertosE8 = 0;
+        let aciertosQuinielaCompleta = 0;
+        let aciertosElige8Activo = 0;
+
         ap.columna.forEach((signo, idx) => {
-            if (signo !== "_" && colGanadoraCampos[idx] !== "" && signo === colGanadoraCampos[idx]) {
-                aciertosE8++;
+            // Aciertos Quiniela Totales (asumiendo desarrollo plano donde los huecos "_" actúan como fallos o no-jugados)
+            if (signo !== "_" && signo === colGanadoraCampos[idx]) {
+                aciertosQuinielaCompleta++;
+            }
+            // Aciertos Elige 8 Estrictos (se evalúan solo las casillas activas del desarrollo)
+            if (signo !== "_" && signo === colGanadoraCampos[idx]) {
+                aciertosElige8Activo++;
             }
         });
-        ap.aciertosTemporales = aciertosE8;
+
+        // Almacenamos el valor del Elige 8 para usarlo en la ordenación por pantalla
+        ap.aciertosTemporales = aciertosElige8Activo;
+
+        // Sumar a la categoría de Quiniela si corresponde
+        if (contadoresQuiniela[aciertosQuinielaCompleta] !== undefined) {
+            contadoresQuiniela[aciertosQuinielaCompleta]++;
+        }
+        // Sumar a la categoría de Elige 8 si corresponde
+        if (contadoresElige8[aciertosElige8Activo] !== undefined) {
+            contadoresElige8[aciertosElige8Activo]++;
+        }
     });
 
+    // 4. Inyectar los totales acumulados en las etiquetas del escrutador interactivo
+    document.getElementById("pq14").innerText = contadoresQuiniela[14];
+    document.getElementById("pq13").innerText = contadoresQuiniela[13];
+    document.getElementById("pq12").innerText = contadoresQuiniela[12];
+    document.getElementById("pq11").innerText = contadoresQuiniela[11];
+    document.getElementById("pq10").innerText = contadoresQuiniela[10];
+
+    document.getElementById("pe8").innerText = contadoresElige8[8];
+    document.getElementById("pe7").innerText = contadoresElige8[7];
+    document.getElementById("pe6").innerText = contadoresElige8[6];
+    document.getElementById("pe5").innerText = contadoresElige8[5];
+    document.getElementById("pe4").innerText = contadoresElige8[4];
+
+    // Mostrar el panel de control
+    document.getElementById("statsGanadora").style.display = "flex";
+
+    // 5. Ordenar la lista para dejar las mejores apuestas de Elige 8 arriba del todo
     apuestasGeneradas.sort((a, b) => b.aciertosTemporales - a.aciertosTemporales);
     renderizarTablaResultados(colGanadoraCampos);
 }
 
-
-// GESTIÓN JSON: Guardar configuración
 // GESTIÓN JSON: Guarda absolutamente TODOS los datos de la mesa de trabajo, filtros y estadísticas
 function guardarArchivo() {
     const config = {
