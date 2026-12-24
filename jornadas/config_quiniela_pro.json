@@ -1,0 +1,130 @@
+{
+  "filtros": {
+    "fallosPermitidos": 0,
+    "filtroBotones": {
+      "minUnos": 3,
+      "maxUnos": 6,
+      "minBases": 3,
+      "maxBases": 6,
+      "minDif": 0,
+      "maxDif": 3
+    },
+    "jornada": "1",
+    "cobertura": "100",
+    "ganadora": "2x2121121x1111"
+  },
+  "partidos": [
+    {
+      "nombre": "Athletic de Bilbao-Sevilla",
+      "e8": true,
+      "c1": "1.8",
+      "cX": "3.4",
+      "c2": "4.5",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Valencia-Celta",
+      "e8": true,
+      "c1": "2.1",
+      "cX": "3.1",
+      "c2": "3.6",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Español-Real Madrid",
+      "e8": true,
+      "c1": "5.2",
+      "cX": "3.9",
+      "c2": "1.6",
+      "prono": "2"
+    },
+    {
+      "nombre": "Getafe-Racing",
+      "e8": true,
+      "c1": "2",
+      "cX": "3.2",
+      "c2": "4",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Elche-Barcelona",
+      "e8": true,
+      "c1": "6.5",
+      "cX": "4.5",
+      "c2": "1.45",
+      "prono": "2"
+    },
+    {
+      "nombre": "Osasuna-Levante",
+      "e8": true,
+      "c1": "1.95",
+      "cX": "3.3",
+      "c2": "4.1",
+      "prono": "1"
+    },
+    {
+      "nombre": "Málaga-Deportivo",
+      "e8": true,
+      "c1": "1.7",
+      "cX": "3.5",
+      "c2": "5",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Oviedo-Leganés",
+      "e8": true,
+      "c1": "2.25",
+      "cX": "3",
+      "c2": "3.4",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Ceuta-Las Palmas",
+      "e8": false,
+      "c1": "3.9",
+      "cX": "3.2",
+      "c2": "2.05",
+      "prono": "1"
+    },
+    {
+      "nombre": "Eldense-Cádiz",
+      "e8": false,
+      "c1": "2.5",
+      "cX": "3.1",
+      "c2": "2.9",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Eibar-Valladolid",
+      "e8": false,
+      "c1": "2.1",
+      "cX": "3.2",
+      "c2": "3.6",
+      "prono": "1"
+    },
+    {
+      "nombre": "Castellón-Sabadell",
+      "e8": false,
+      "c1": "2.3",
+      "cX": "3.1",
+      "c2": "3.2",
+      "prono": "1"
+    },
+    {
+      "nombre": "Sporting-Burgos",
+      "e8": false,
+      "c1": "1.85",
+      "cX": "3.3",
+      "c2": "4.5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Tenerife-Almería",
+      "e8": false,
+      "c1": "2.2",
+      "cX": "3.1",
+      "c2": "3.4",
+      "prono": "1"
+    }
+  ]
+}

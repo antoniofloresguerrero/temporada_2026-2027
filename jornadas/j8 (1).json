@@ -1,0 +1,130 @@
+{
+  "filtros": {
+    "fallosPermitidos": 0,
+    "filtroBotones": {
+      "minUnos": 3,
+      "maxUnos": 6,
+      "minBases": 3,
+      "maxBases": 6,
+      "minDif": 0,
+      "maxDif": 3
+    },
+    "jornada": "1",
+    "cobertura": "75",
+    "ganadora": "12212111x22111"
+  },
+  "partidos": [
+    {
+      "nombre": "Osasuna-Rayo",
+      "e8": true,
+      "c1": "2.15",
+      "cX": "3.4",
+      "c2": "3.8",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Athletic Bilbao-Alavés",
+      "e8": true,
+      "c1": "1.85",
+      "cX": "3.25",
+      "c2": "4.75",
+      "prono": "1"
+    },
+    {
+      "nombre": "Sevilla-Barcelona",
+      "e8": false,
+      "c1": "10",
+      "cX": "6.25",
+      "c2": "1.27",
+      "prono": "2"
+    },
+    {
+      "nombre": "Getafe-Málaga",
+      "e8": true,
+      "c1": "2.05",
+      "cX": "3.1",
+      "c2": "3.9",
+      "prono": "1"
+    },
+    {
+      "nombre": "Deportivo-Betis",
+      "e8": true,
+      "c1": "3.5",
+      "cX": "3.2",
+      "c2": "2.6",
+      "prono": "12"
+    },
+    {
+      "nombre": "Villarreal-Levante",
+      "e8": true,
+      "c1": "1.04",
+      "cX": "15",
+      "c2": "29",
+      "prono": "1"
+    },
+    {
+      "nombre": "Valencia-Real Sociedad",
+      "e8": true,
+      "c1": "3.4",
+      "cX": "3.5",
+      "c2": "2.1",
+      "prono": "12"
+    },
+    {
+      "nombre": "Andorra-Sporting",
+      "e8": false,
+      "c1": "2",
+      "cX": "3.5",
+      "c2": "3.6",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Castellón-Tenerife",
+      "e8": true,
+      "c1": "1.55",
+      "cX": "4",
+      "c2": "5.75",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Leganés-Granada",
+      "e8": false,
+      "c1": "2.1",
+      "cX": "3.4",
+      "c2": "3.2",
+      "prono": "12"
+    },
+    {
+      "nombre": "At.Madrid F- Logroño F",
+      "e8": false,
+      "c1": "3.4",
+      "cX": "3.6",
+      "c2": "1.95",
+      "prono": "2"
+    },
+    {
+      "nombre": "Eibar F-Athletic Bilbao F",
+      "e8": false,
+      "c1": "1.65",
+      "cX": "3.9",
+      "c2": "4.33",
+      "prono": "1"
+    },
+    {
+      "nombre": "Real Madrid F-Valencia F",
+      "e8": true,
+      "c1": "2.60",
+      "cX": "3.25",
+      "c2": "2.55",
+      "prono": "1"
+    },
+    {
+      "nombre": "Tenerife F-Sevilla F",
+      "e8": false,
+      "c1": "2.62",
+      "cX": "3.4",
+      "c2": "2.37",
+      "prono": "12"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "filtros": {
+    "fallosPermitidos": 0,
+    "filtroBotones": {
+      "minUnos": 3,
+      "maxUnos": 6,
+      "minBases": 3,
+      "maxBases": 6,
+      "minDif": 0,
+      "maxDif": 3
+    },
+    "jornada": "1",
+    "cobertura": "75",
+    "ganadora": "11221xxx21221x"
+  },
+  "partidos": [
+    {
+      "nombre": "Athletic de Bilbao-Elche",
+      "e8": true,
+      "c1": "1.8",
+      "cX": "3.4",
+      "c2": "4.5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Levante-Barcelona",
+      "e8": false,
+      "c1": "2.1",
+      "cX": "3.1",
+      "c2": "3.6",
+      "prono": "2"
+    },
+    {
+      "nombre": "Osasuna-Español",
+      "e8": true,
+      "c1": "5.2",
+      "cX": "3.9",
+      "c2": "1.6",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Racing-Alavés",
+      "e8": false,
+      "c1": "2",
+      "cX": "3.2",
+      "c2": "4",
+      "prono": "12"
+    },
+    {
+      "nombre": "Real Madrid-Rayo",
+      "e8": false,
+      "c1": "6.5",
+      "cX": "4.5",
+      "c2": "1.45",
+      "prono": "1"
+    },
+    {
+      "nombre": "Sevilla-Valencia",
+      "e8": false,
+      "c1": "1.95",
+      "cX": "3.3",
+      "c2": "4.1",
+      "prono": "12"
+    },
+    {
+      "nombre": "Villarreal-Betis",
+      "e8": true,
+      "c1": "1.7",
+      "cX": "3.5",
+      "c2": "5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Cádiz-Las Palmas",
+      "e8": false,
+      "c1": "2.25",
+      "cX": "3",
+      "c2": "3.4",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Tenerife-Leganés",
+      "e8": true,
+      "c1": "3.9",
+      "cX": "3.2",
+      "c2": "2.05",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Valladolid-Oviedo",
+      "e8": true,
+      "c1": "2.5",
+      "cX": "3.1",
+      "c2": "2.9",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Alavés F-Granada F",
+      "e8": true,
+      "c1": "2.1",
+      "cX": "3.2",
+      "c2": "3.6",
+      "prono": "1"
+    },
+    {
+      "nombre": "Logroño F-Valencia F",
+      "e8": false,
+      "c1": "2.3",
+      "cX": "3.1",
+      "c2": "3.2",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Eibar F-Badalona F",
+      "e8": true,
+      "c1": "1.85",
+      "cX": "3.3",
+      "c2": "4.5",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Madrid CFF F-Sevilla F",
+      "e8": true,
+      "c1": "2.2",
+      "cX": "3.1",
+      "c2": "3.4",
+      "prono": "1"
+    }
+  ]
+}

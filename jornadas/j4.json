@@ -1,0 +1,130 @@
+{
+  "filtros": {
+    "fallosPermitidos": 0,
+    "filtroBotones": {
+      "minUnos": 3,
+      "maxUnos": 6,
+      "minBases": 3,
+      "maxBases": 6,
+      "minDif": 0,
+      "maxDif": 3
+    },
+    "jornada": "1",
+    "cobertura": "75",
+    "ganadora": "21xx2111111111"
+  },
+  "partidos": [
+    {
+      "nombre": "Athletic de Bilbao-At.Madrid",
+      "e8": true,
+      "c1": "1.8",
+      "cX": "3.4",
+      "c2": "4.5",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Rayo-Racing",
+      "e8": true,
+      "c1": "2.1",
+      "cX": "3.1",
+      "c2": "3.6",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Villarreal-Deportivo",
+      "e8": true,
+      "c1": "5.2",
+      "cX": "3.9",
+      "c2": "1.6",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Valencia-Barcelona",
+      "e8": true,
+      "c1": "2",
+      "cX": "3.2",
+      "c2": "4",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Alavés-Osasuna",
+      "e8": true,
+      "c1": "6.5",
+      "cX": "4.5",
+      "c2": "1.45",
+      "prono": "X2"
+    },
+    {
+      "nombre": "Málaga-Levante",
+      "e8": true,
+      "c1": "1.95",
+      "cX": "3.3",
+      "c2": "4.1",
+      "prono": "1"
+    },
+    {
+      "nombre": "Español-Sevilla",
+      "e8": true,
+      "c1": "1.7",
+      "cX": "3.5",
+      "c2": "5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Real Sociedad B-Tenerife",
+      "e8": true,
+      "c1": "2.25",
+      "cX": "3",
+      "c2": "3.4",
+      "prono": "1"
+    },
+    {
+      "nombre": "Sporting-Girona",
+      "e8": false,
+      "c1": "3.9",
+      "cX": "3.2",
+      "c2": "2.05",
+      "prono": "1"
+    },
+    {
+      "nombre": "Almería-Cádiz",
+      "e8": false,
+      "c1": "2.5",
+      "cX": "3.1",
+      "c2": "2.9",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Sevilla F-Barcelona F",
+      "e8": false,
+      "c1": "2.1",
+      "cX": "3.2",
+      "c2": "3.6",
+      "prono": "1"
+    },
+    {
+      "nombre": "Logroño F-Bilbao F",
+      "e8": false,
+      "c1": "2.3",
+      "cX": "3.1",
+      "c2": "3.2",
+      "prono": "1"
+    },
+    {
+      "nombre": "At.Madrid F-Alavés F",
+      "e8": false,
+      "c1": "1.85",
+      "cX": "3.3",
+      "c2": "4.5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Real Madrid F-Eibar F",
+      "e8": false,
+      "c1": "2.2",
+      "cX": "3.1",
+      "c2": "3.4",
+      "prono": "1"
+    }
+  ]
+}

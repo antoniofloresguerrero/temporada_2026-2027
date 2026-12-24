@@ -1,0 +1,130 @@
+{
+  "filtros": {
+    "fallosPermitidos": 0,
+    "filtroBotones": {
+      "minUnos": 3,
+      "maxUnos": 6,
+      "minBases": 3,
+      "maxBases": 6,
+      "minDif": 0,
+      "maxDif": 3
+    },
+    "jornada": "1",
+    "cobertura": "75",
+    "ganadora": "x2211112121121"
+  },
+  "partidos": [
+    {
+      "nombre": "Rayo-Español",
+      "e8": true,
+      "c1": "2.15",
+      "cX": "3.4",
+      "c2": "3.8",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Alavés-Valencia",
+      "e8": true,
+      "c1": "1.85",
+      "cX": "3.25",
+      "c2": "4.75",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Elche-Real Madrid",
+      "e8": true,
+      "c1": "10",
+      "cX": "6.25",
+      "c2": "1.27",
+      "prono": "2"
+    },
+    {
+      "nombre": "At.Madrid-Osasuna",
+      "e8": true,
+      "c1": "1.44",
+      "cX": "4.5",
+      "c2": "7",
+      "prono": "1"
+    },
+    {
+      "nombre": "Deportivo-Sevilla",
+      "e8": true,
+      "c1": "1.8",
+      "cX": "3.6",
+      "c2": "2.6",
+      "prono": "12"
+    },
+    {
+      "nombre": "Barcelona-Racing",
+      "e8": false,
+      "c1": "1.04",
+      "cX": "15",
+      "c2": "29",
+      "prono": "1"
+    },
+    {
+      "nombre": "Levante-Bilbao",
+      "e8": true,
+      "c1": "3.4",
+      "cX": "3.5",
+      "c2": "2.1",
+      "prono": "12"
+    },
+    {
+      "nombre": "Betis-Getafe",
+      "e8": true,
+      "c1": "1.75",
+      "cX": "3.5",
+      "c2": "4.75",
+      "prono": "1"
+    },
+    {
+      "nombre": "Nicosia-Celta",
+      "e8": false,
+      "c1": "4",
+      "cX": "3.2",
+      "c2": "1.85",
+      "prono": "X2"
+    },
+    {
+      "nombre": "Milán-Benfica",
+      "e8": false,
+      "c1": "2.1",
+      "cX": "3.4",
+      "c2": "3.2",
+      "prono": "12"
+    },
+    {
+      "nombre": "Anderletch-Lyon",
+      "e8": false,
+      "c1": "3.4",
+      "cX": "3.6",
+      "c2": "1.95",
+      "prono": "2"
+    },
+    {
+      "nombre": "Celtic-Ferenvaros",
+      "e8": true,
+      "c1": "1.65",
+      "cX": "3.9",
+      "c2": "4.33",
+      "prono": "1"
+    },
+    {
+      "nombre": "Viktoria-Union",
+      "e8": false,
+      "c1": "2.60",
+      "cX": "3.25",
+      "c2": "2.55",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Real Sociedad-Bourneouth",
+      "e8": false,
+      "c1": "2.62",
+      "cX": "3.4",
+      "c2": "2.37",
+      "prono": "12"
+    }
+  ]
+}

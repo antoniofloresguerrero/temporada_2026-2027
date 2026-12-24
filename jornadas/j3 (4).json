@@ -1,0 +1,215 @@
+{
+  "fecha": "8/28/2026, 10:45:36 AM",
+  "configuracion": {
+    "jornada": "55",
+    "porcentaje": "12",
+    "reduccion": "13",
+    "columnas_generadas": 0,
+    "garantias": {
+      "g14": "0%",
+      "g13": "0%",
+      "g12": "0%",
+      "g11": "0%",
+      "g10": "0%"
+    }
+  },
+  "partidos": [
+    {
+      "id": 1,
+      "local": "Levante",
+      "visitante": "Betis",
+      "c1": "3.4",
+      "cx": "3.3",
+      "c2": "2.2",
+      "pro": "1X2",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 2,
+      "local": "Real Sociedad",
+      "visitante": "Español",
+      "c1": "1.9",
+      "cx": "3.6",
+      "c2": "4",
+      "pro": "1X2",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 3,
+      "local": "Sevilla",
+      "visitante": "At.Madrid",
+      "c1": "3.6",
+      "cx": "3.3",
+      "c2": "2.1",
+      "pro": "X2",
+      "e8": false,
+      "real": "2"
+    },
+    {
+      "id": 4,
+      "local": "Real Madrid",
+      "visitante": "Málaga",
+      "c1": "1.12",
+      "cx": "8.5",
+      "c2": "21",
+      "pro": "1",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 5,
+      "local": "Deportivo",
+      "visitante": "Valencia",
+      "c1": "1.95",
+      "cx": "3.3",
+      "c2": "3.9",
+      "pro": "12",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 6,
+      "local": "Celta",
+      "visitante": "Bilbao",
+      "c1": "2.37",
+      "cx": "3.2",
+      "c2": "3.1",
+      "pro": "12",
+      "e8": false,
+      "real": "2"
+    },
+    {
+      "id": 7,
+      "local": "Osasuna",
+      "visitante": "Getafe",
+      "c1": "2.2",
+      "cx": "3",
+      "c2": "3.7",
+      "pro": "1",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 8,
+      "local": "Albacete",
+      "visitante": "Oviedo",
+      "c1": "2.45",
+      "cx": "3.2",
+      "c2": "2.9",
+      "pro": "12",
+      "e8": false,
+      "real": "2"
+    },
+    {
+      "id": 9,
+      "local": "Cádiz",
+      "visitante": "Vallladolid",
+      "c1": "2.55",
+      "cx": "3",
+      "c2": "3.1",
+      "pro": "1X2",
+      "e8": false,
+      "real": "x"
+    },
+    {
+      "id": 10,
+      "local": "Córdoba",
+      "visitante": "Granada",
+      "c1": "1.8",
+      "cx": "3.25",
+      "c2": "5",
+      "pro": "1X",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 11,
+      "local": "Bilbao F",
+      "visitante": "Badaona F",
+      "c1": "2.25",
+      "cx": "3.2",
+      "c2": "3.4",
+      "pro": "1X",
+      "e8": false,
+      "real": "x"
+    },
+    {
+      "id": 12,
+      "local": "Eibar F",
+      "visitante": "Español F",
+      "c1": "3.2",
+      "cx": "2.8",
+      "c2": "2.4",
+      "pro": "1X2",
+      "e8": false,
+      "real": "x"
+    },
+    {
+      "id": 13,
+      "local": "Alavés F",
+      "visitante": "Valencia F",
+      "c1": "1.7",
+      "cx": "3.6",
+      "c2": "5",
+      "pro": "1",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 14,
+      "local": "Real Madrid F",
+      "visitante": "At.Madrid F",
+      "c1": "1.83",
+      "cx": "3.2",
+      "c2": "4.33",
+      "pro": "1",
+      "e8": false,
+      "real": "1"
+    },
+    {
+      "id": 15,
+      "local": "",
+      "visitante": "",
+      "c1": 0,
+      "cx": 0,
+      "c2": 0,
+      "pro": "0-0",
+      "e8": false,
+      "real": ""
+    }
+  ],
+  "filtros": {
+    "u1": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "u2": [],
+    "b1": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "b2": [
+      "2",
+      "3",
+      "4"
+    ],
+    "d1": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "d2": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "apuestas_actuales": []
+}

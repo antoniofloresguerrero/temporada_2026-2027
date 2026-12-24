@@ -1,0 +1,130 @@
+{
+  "filtros": {
+    "fallosPermitidos": 0,
+    "filtroBotones": {
+      "minUnos": 3,
+      "maxUnos": 6,
+      "minBases": 3,
+      "maxBases": 6,
+      "minDif": 0,
+      "maxDif": 3
+    },
+    "jornada": "1",
+    "cobertura": "100",
+    "ganadora": "11111111111111"
+  },
+  "partidos": [
+    {
+      "nombre": "Levante-Betis",
+      "e8": true,
+      "c1": "1.8",
+      "cX": "3.4",
+      "c2": "4.5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Real Sociedas-Español",
+      "e8": true,
+      "c1": "2.1",
+      "cX": "3.1",
+      "c2": "3.6",
+      "prono": "1X2"
+    },
+    {
+      "nombre": "Sevilla-At.Madrid",
+      "e8": true,
+      "c1": "5.2",
+      "cX": "3.9",
+      "c2": "1.6",
+      "prono": "1"
+    },
+    {
+      "nombre": "Real Madrid-Málaga",
+      "e8": true,
+      "c1": "2",
+      "cX": "3.2",
+      "c2": "4",
+      "prono": "1X"
+    },
+    {
+      "nombre": "DEportivo-Valencia",
+      "e8": true,
+      "c1": "6.5",
+      "cX": "4.5",
+      "c2": "1.45",
+      "prono": "1"
+    },
+    {
+      "nombre": "Celta-Bilbao",
+      "e8": true,
+      "c1": "1.95",
+      "cX": "3.3",
+      "c2": "4.1",
+      "prono": "1"
+    },
+    {
+      "nombre": "Osasuna-Getafe",
+      "e8": true,
+      "c1": "1.7",
+      "cX": "3.5",
+      "c2": "5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Albacete-Oviedo",
+      "e8": true,
+      "c1": "2.25",
+      "cX": "3",
+      "c2": "3.4",
+      "prono": "1"
+    },
+    {
+      "nombre": "Cádiz-Valladolid",
+      "e8": true,
+      "c1": "3.9",
+      "cX": "3.2",
+      "c2": "2.05",
+      "prono": "1"
+    },
+    {
+      "nombre": "Córdoba-Granada",
+      "e8": true,
+      "c1": "2.5",
+      "cX": "3.1",
+      "c2": "2.9",
+      "prono": "1X"
+    },
+    {
+      "nombre": "Bilbao F- Badalona F",
+      "e8": false,
+      "c1": "2.1",
+      "cX": "3.2",
+      "c2": "3.6",
+      "prono": "1"
+    },
+    {
+      "nombre": "Eibar F- Español F",
+      "e8": false,
+      "c1": "2.3",
+      "cX": "3.1",
+      "c2": "3.2",
+      "prono": "1"
+    },
+    {
+      "nombre": "Alaves F- Valencia F",
+      "e8": false,
+      "c1": "1.85",
+      "cX": "3.3",
+      "c2": "4.5",
+      "prono": "1"
+    },
+    {
+      "nombre": "Real Madrid F-At.Madrid F",
+      "e8": false,
+      "c1": "2.2",
+      "cX": "3.1",
+      "c2": "3.4",
+      "prono": "1"
+    }
+  ]
+}
