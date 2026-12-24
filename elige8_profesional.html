@@ -16,14 +16,112 @@
         .num-btn { background: #243042; color: #cbd5e1; border: 1px solid #3b4f6c; width: 22px; height: 22px; border-radius: 3px; font-weight: bold; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .num-btn.active { background: #38bdf8; color: #0f172a; border-color: #0284c7; }
         .tarjeta-boleto { background: #1c2635; border: 1px solid #2d3d52; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 3px; }
-        .cabecera-boleto { display: flex; align-items: center; background: #141b25; padding: 4px 6px; font-weight: bold; color: #94a3b8; border-radius: 4px; text-align: center; gap: 6px; font-size: 10px; height: 24px; box-sizing: border-box; }
-        .fila-partido-pro { display: flex; align-items: center; background: #243042; padding: 2px 6px; border-radius: 4px; border: 1px solid #2d3d52; gap: 6px; height: 28px; box-sizing: border-box; }
-        .cell-p { width: 16px; font-weight: bold; color: #38bdf8; text-align: center; }
-        .cell-chk { width: 16px; display: flex; align-items: center; justify-content: center; }
-        .cell-equipos { flex: 2; font-weight: bold; font-size: 11px; color: #ffffff; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .select-pro { background: #141b25; color: white; border: 1px solid #3b4f6c; padding: 1px; font-size: 11px; font-weight: bold; border-radius: 4px; width: 65px; text-align: center; height: 20px; }
-        .input-cuota { background: #141b25; color: #38bdf8; border: 1px solid #3b4f6c; width: 38px; text-align: center; font-size: 10px; border-radius: 3px; height: 18px; font-weight: bold; }
-        .cell-info-cuota { width: 35px; background: #141b25; border: 1px solid #2d3d52; text-align: center; font-weight: bold; border-radius: 4px; padding: 2px 0; font-size: 10px; }
+       
+        /* --- NUEVOS ESTILOS PARA CENTRAR Y ENGRANDECEER EL BOLETO --- */
+
+/* Ajustamos la cabecera del boleto para centrar los textos */
+/* --- CORRECCIÓN DE CABECERA ALINEADA --- */
+.cabecera-boleto { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; /* Centrado exacto igual que las filas */
+    background: #141b25; 
+    padding: 6px 12px; 
+    font-weight: bold; 
+    color: #94a3b8; 
+    border-radius: 4px; 
+    gap: 12px; 
+    font-size: 11px; 
+    height: 30px; 
+    box-sizing: border-box; 
+    border: 1px solid #1c2635;
+}
+
+/* Clases de apoyo para dar el ancho exacto a cada palabra de la cabecera */
+.header-p { width: 20px; text-align: center; }
+.header-chk { width: 20px; text-align: center; }
+.header-equipos { width: 280px; text-align: left; }
+.header-cuotas { width: 152px; text-align: center; } /* 3 inputs de 48px + gaps */
+.header-prono { width: 75px; text-align: center; }
+.header-base { width: 45px; text-align: center; }
+.header-dif { width: 45px; text-align: center; }
+
+
+/* Modificamos la fila para centrar el contenido horizontalmente en la pantalla */
+.fila-partido-pro { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; /* NUEVO: Fuerza a que el bloque se estructure hacia el centro */
+    background: #243042; 
+    padding: 4px 12px; 
+    border-radius: 4px; 
+    border: 1px solid #2d3d52; 
+    gap: 12px; /* Ampliamos el espacio de separación entre columnas */
+    height: 36px; /* Subimos la altura para dar más holgura al texto grande */
+    box-sizing: border-box; 
+}
+
+.cell-p { width: 20px; font-weight: bold; color: #38bdf8; text-align: center; font-size: 12px; }
+.cell-chk { width: 20px; display: flex; align-items: center; justify-content: center; }
+
+/* CORRECCIÓN DE ANCHURA: Quitamos el flex elástico y le ponemos una anchura fija centrada */
+.cell-equipos { 
+    width: 280px; /* NUEVO: Dimensión exacta fija para evitar el estiramiento de tu imagen */
+    font-weight: bold; 
+    font-size: 13px; /* NUEVO: Aumentamos el tamaño de la letra de los equipos */
+    color: #ffffff; 
+    text-align: left; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+/* Subimos el tamaño y diseño de los selectores múltiples */
+.select-pro { 
+    background: #141b25; 
+    color: white; 
+    border: 1px solid #3b4f6c; 
+    padding: 2px; 
+    font-size: 12px; /* Letra de pronóstico más grande */
+    font-weight: bold; 
+    border-radius: 4px; 
+    width: 75px; 
+    text-align: center; 
+    height: 24px; 
+    cursor: pointer;
+}
+
+/* Engrandecemos las cajas numéricas de introducción de cuotas */
+.input-cuota { 
+    background: #141b25; 
+    color: #38bdf8; 
+    border: 1px solid #3b4f6c; 
+    width: 48px; /* Más anchas para leer mejor los decimales */
+    text-align: center; 
+    font-size: 12px; /* Cuotas más grandes */
+    border-radius: 4px; 
+    height: 22px; 
+    font-weight: bold; 
+}
+
+/* Igualamos el tamaño de los visores automáticos de Base y Difícil */
+.cell-info-cuota { 
+    width: 45px; 
+    background: #141b25; 
+    border: 1px solid #2d3d52; 
+    text-align: center; 
+    font-weight: 900; 
+    border-radius: 4px; 
+    padding: 4px 0; 
+    font-size: 13px; /* Signos Base/Difícil a juego con el desarrollo */
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
         .tabla-contenedor { max-height: 350px; overflow-y: auto; border: 1px solid #2d3d52; border-radius: 4px; background: #1c2635; margin-top: 8px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #2d3d52; font-family: monospace; font-size: 11px; color: #cbd5e1; }
@@ -36,19 +134,64 @@
 </head>
 <body>
 <div class="dashboard-layout">
+       <!-- BARRA SUPERIOR CON EL BOTÓN INTEGRADO -->
     <div class="top-navbar">
-        <span style="font-weight: bold; font-size: 12px; color: #38bdf8;">⚙️ MOTOR ELIGE 8 DYNAMIC PRO</span>
+        <span style="font-weight: bold; font-size: 12px; color: #38bdf8;">⚙️_⚙️</span>
         <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+            <!-- NUEVO BOTÓN INTERACTIVO -->
+            <button class="btn-nav" style="background: #a855f7;" onclick="abrirCreadorQuiniela()">➕ Crear Quiniela</button>
+            
             <button class="btn-nav btn-gray" onclick="document.getElementById('fileInput').click()">📂 Abrir Archivo</button>
             <input type="file" id="fileInput" accept=".json" style="display:none" onchange="cargarArchivo(event)">
             <button class="btn-nav btn-gray" onclick="guardarArchivo()">💾 Guardar Archivo</button>
             <span style="margin-left: 10px;">Apuestas Filtradas: <span id="stFiltrado" class="val-destacado">0</span></span>
             <button class="btn-nav btn-blue" onclick="calcularCombinacionE8()">1. Calcular Elige 8</button>
+      <!-- NUEVOS BOTONES DE DESCARGA TXT -->
+            <button class="btn-nav" style="background: #c09d10;" onclick="descargarTXTElige8()">📥 Descargar Elige 8</button>
+            <button class="btn-nav" style="background: #15803d;" onclick="descargarTXTQuinielaConBases()">📥 Descargar Quiniela</button>
+    
+        </div>
+            <!-- NUEVA LÍNEA DE CONTROLES: JORNADA Y SLIDER DE COBERTURA -->
+    <div style="background: #1c2635; border: 1px solid #2d3d52; border-radius: 6px; padding: 6px 12px; display: flex; align-items: center; gap: 15px; box-sizing: border-box; margin-top: -2px;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="font-weight: bold; color: #cbd5e1; font-size: 11px;">Jornada:</span>
+            <select id="selectJornada" style="background: #141b25; color: white; border: 1px solid #3b4f6c; padding: 2px 6px; font-size: 11px; font-weight: bold; border-radius: 4px; height: 22px;">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 8px; flex: 1; max-width: 400px;">
+            <span style="font-weight: bold; color: #cbd5e1; font-size: 11px; white-space: nowrap;">Cubrir:</span>
+            <input type="range" id="sliderCobertura" min="1" max="100" value="100" style="flex: 1; cursor: pointer; accent-color: #38bdf8;" oninput="actualizarTextoCobertura(this.value)">
+            <span id="textoCobertura" style="font-weight: bold; color: #38bdf8; font-size: 11px; width: 35px; text-align: right;">100%</span>
         </div>
     </div>
 
-       <div class="grid-paneles">
-        <!-- PANEL 1: FALLOS PERMITIDOS -->
+
+
+    </div>
+
+    <!-- VENTANA FLOTANTE (MODAL) PARA ESCRIBIR LOS 14 PARTIDOS -->
+    <div id="modalCreador" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); z-index: 2000; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="background: #1c2635; border: 1px solid #3b4f6c; border-radius: 8px; padding: 15px; max-width: 500px; width: 100%; display: flex; flex-direction: column; gap: 8px; max-height: 90vh; overflow-y: auto;">
+            <h2 style="margin: 0; font-size: 11px; color: #fb923c; text-transform: uppercase; border-bottom: 1px solid #2d3d52; padding-bottom: 4px; font-weight: bold;">Configurar Nueva Quiniela (14 Partidos)</h2>
+            <div id="lista-inputs-partidos" style="display: flex; flex-direction: column; gap: 4px;">
+                <!-- Aquí se crean los 14 cuadros de texto de forma automática -->
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end;">
+                <button class="btn-nav btn-gray" onclick="cerrarCreadorQuiniela()">Cancelar</button>
+                <button class="btn-nav btn-green" onclick="aplicarNuevaQuiniela()">Aplicar Partidos</button>
+            </div>
+        </div>
+    </div>
+
+        <div class="grid-paneles" style="display: grid; grid-template-columns: 1.2fr 1.8fr 1.8fr 1.5fr; gap: 8px;">
+        
+        <!-- COLUMNA 1: FALLOS PERMITIDOS -->
         <div class="tarjeta-panel">
             <h3>Fallos Permitidos (Fijos E8)</h3>
             <div class="teclado-numeros" id="teclado-fallos-fijos">
@@ -62,99 +205,107 @@
             </div>
         </div>
 
-        <!-- PANEL 2: FILTROS UNOS TOTALES -->
-        <div class="tarjeta-panel">
-            <h3>Filtros Unos Totales (E8)</h3>
-            <div style="display:flex; gap: 4px; flex-direction:column;">
-                <div class="filtro-grupo">
-                    <label>Mínimo Unos:</label>
-                    <div class="teclado-numeros" id="btn-minUnos">
-                        <!-- Generados dinámicamente por JS (0 al 8) -->
+        <!-- COLUMNA 2: UNOS TOTALES Y FILTROS AVANZADOS UNIFICADOS -->
+        <div class="tarjeta-panel" style="gap: 6px;">
+            <div>
+                <h3 style="margin-bottom: 2px;">Filtros Unos Totales (E8)</h3>
+                <div style="display:flex; gap: 3px; flex-direction:column;">
+                    <div class="filtro-grupo">
+                        <label style="width: 75px;">Mínimo Unos:</label>
+                        <div class="teclado-numeros" id="btn-minUnos"></div>
+                    </div>
+                    <div class="filtro-grupo" style="margin-top: 2px;">
+                        <label style="width: 75px;">Máximo Unos:</label>
+                        <div class="teclado-numeros" id="btn-maxUnos"></div>
                     </div>
                 </div>
-                <div class="filtro-grupo" style="margin-top: 2px;">
-                    <label>Máximo Unos:</label>
-                    <div class="teclado-numeros" id="btn-maxUnos">
-                        <!-- Generados dinámicamente por JS (0 al 8) -->
+            </div>
+            
+            <div style="border-top: 1px solid #2d3d52; padding-top: 4px; margin-top: 2px;">
+                <h3 style="margin-bottom: 2px; color: #fb923c;">Filtros Avanzados (E8 Marcados)</h3>
+                <div style="display:flex; gap: 3px; flex-direction:column;">
+                    <div class="filtro-grupo">
+                        <label style="width: 75px;">Mín Bases:</label>
+                        <div class="teclado-numeros" id="btn-minBases"></div>
+                    </div>
+                    <div class="filtro-grupo" style="margin-top:1px;">
+                        <label style="width: 75px;">Máx Bases:</label>
+                        <div class="teclado-numeros" id="btn-maxBases"></div>
+                    </div>
+                    <div class="filtro-grupo" style="margin-top:1px;">
+                        <label style="width: 75px;">Mín Difíciles:</label>
+                        <div class="teclado-numeros" id="btn-minDif"></div>
+                    </div>
+                    <div class="filtro-grupo" style="margin-top:1px;">
+                        <label style="width: 75px;">Máx Difíciles:</label>
+                        <div class="teclado-numeros" id="btn-maxDif"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- PANEL 3: FILTROS AVANZADOS (BASES Y DIFÍCILES) -->
-        <div class="tarjeta-panel">
-            <h3>Filtros Avanzados (E8 Marcados)</h3>
-            <div style="display:flex; gap: 4px; flex-direction:column;">
-                <div class="filtro-grupo">
-                    <label>Mín Bases:</label>
-                    <div class="teclado-numeros" id="btn-minBases"></div>
+        <!-- COLUMNA 3: PANEL FIJO DE ESTADÍSTICAS Y PREMIOS -->
+        <div class="tarjeta-panel" id="panelEstadisticasFijo" style="font-family:monospace; font-size:10px; font-weight:bold; gap: 5px;">
+            <div style="display: flex; flex-direction: column; gap: 3px; background: #141b25; padding: 5px; border-radius: 4px; border: 1px solid #2d3d52;">
+                <div style="color:#cbd5e1; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-bottom:1px; font-family: sans-serif;">Signos Quiniela:</div>
+                <div style="text-align:center; padding: 2px 0;"><span style="color:#38bdf8;" id="sgUnos">U: -</span> | <span style="color:#22c55e;" id="sgBases">B: -</span> | <span style="color:#fb923c;" id="sgDif">D: -</span></div>
+                <div style="color:#fb923c; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-top:2px; padding-bottom:1px; font-family: sans-serif;">Signos Elige 8 Marcados:</div>
+                <div style="text-align:center; padding: 2px 0;"><span style="color:#38bdf8;" id="sge8Unos">U: -</span> | <span style="color:#22c55e;" id="sge8Bases">B: -</span> | <span style="color:#fb923c;" id="sge8Dif">D: -</span></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 4px; background: #141b25; padding: 5px; border-radius: 4px; border: 1px solid #2d3d52; flex: 1; justify-content: center;">
+                <div style="color:#cbd5e1; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-bottom:1px; font-family: sans-serif;">Premios Quiniela:</div>
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 10px; margin-bottom: 4px;">
+                    <div><div style="color:#64748b; font-size:8px;">14</div><div id="pq14" style="color:#22c55e; font-weight:bold;">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">13</div><div id="pq13">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">12</div><div id="pq12">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">11</div><div id="pq11">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">10</div><div id="pq10">0</div></div>
                 </div>
-                <div class="filtro-grupo" style="margin-top:1px;">
-                    <label>Máx Bases:</label>
-                    <div class="teclado-numeros" id="btn-maxBases"></div>
-                </div>
-                <div class="filtro-grupo" style="margin-top:1px;">
-                    <label>Mín Difíciles:</label>
-                    <div class="teclado-numeros" id="btn-minDif"></div>
-                </div>
-                <div class="filtro-grupo" style="margin-top:1px;">
-                    <label>Máx Difíciles:</label>
-                    <div class="teclado-numeros" id="btn-maxDif"></div>
+                <div style="color:#fb923c; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-top:2px; padding-bottom:1px; font-family: sans-serif;">Premios Elige 8:</div>
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 10px;">
+                    <div><div style="color:#64748b; font-size:8px;">8</div><div id="pe8" style="color:#eab308; font-weight:bold;">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">7</div><div id="pe7">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">6</div><div id="pe6">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">5</div><div id="pe5">0</div></div>
+                    <div><div style="color:#64748b; font-size:8px;">4</div><div id="pe4">0</div></div>
                 </div>
             </div>
         </div>
 
-        <!-- PANEL 4: ESCRUTADOR INTERACTIVO -->
-        <div class="tarjeta-panel" style="gap: 4px;">
+        <!-- COLUMNA 4: ESCRUTADOR INTERACTIVO -->
+        <div class="tarjeta-panel">
             <h3>Escrutador Interactivo</h3>
-            <div style="display:flex; gap:6px; align-items:center; margin-top:2px;">
+            <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
                 <input type="text" id="columnaGanadoraInput" value="11111111111111" maxlength="14" style="font-family:monospace; font-size:11px; font-weight:bold; background:#141b25; color:#22c55e; border:1px solid #3b4f6c; padding:4px; text-align:center; border-radius:4px; width:110px;">
                 <button class="btn-nav" style="background:#a16207;" onclick="escrutarApuestasCalculadas()">Escrutar</button>
             </div>
-            
-            <div id="statsGanadora" style="font-family:monospace; font-size:10px; font-weight:bold; margin-top:4px; background:#141b25; padding:6px; border-radius:4px; border: 1px solid #2d3d52; display:none; flex-direction:column; gap:6px;">
-                <div style="display: flex; flex-direction: column; gap: 3px; background: #1c2635; padding: 4px; border-radius: 4px;">
-                    <div style="color:#cbd5e1; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-bottom:1px;">Signos Quiniela:</div>
-                    <div style="text-align:center;"><span style="color:#38bdf8;" id="sgUnos">U: 0</span> | <span style="color:#22c55e;" id="sgBases">B: 0</span> | <span style="color:#fb923c;" id="sgDif">D: 0</span></div>
-                    <div style="color:#fb923c; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-top:2px; padding-bottom:1px;">Signos Elige 8 Marcados:</div>
-                    <div style="text-align:center;"><span style="color:#38bdf8;" id="sge8Unos">U: 0</span> | <span style="color:#22c55e;" id="sge8Bases">B: 0</span> | <span style="color:#fb923c;" id="sge8Dif">D: 0</span></div>
-                </div>
-
-                <div style="display: flex; flex-direction: column; gap: 4px;">
-                    <div style="color:#cbd5e1; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-bottom:1px;">Premios Quiniela:</div>
-                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 9px;">
-                        <div><div style="color:#64748b; font-size:8px;">14</div><div id="pq14" style="color:#22c55e;">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">13</div><div id="pq13">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">12</div><div id="pq12">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">11</div><div id="pq11">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">10</div><div id="pq10">0</div></div>
-                    </div>
-                    <div style="color:#fb923c; font-size:8px; text-transform:uppercase; border-bottom:1px solid #2d3d52; padding-top:2px; padding-bottom:1px;">Premios Elige 8:</div>
-                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 9px;">
-                        <div><div style="color:#64748b; font-size:8px;">8</div><div id="pe8" style="color:#eab308; font-weight:bold;">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">7</div><div id="pe7">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">6</div><div id="pe6">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">5</div><div id="pe5">0</div></div>
-                        <div><div style="color:#64748b; font-size:8px;">4</div><div id="pe4">0</div></div>
-                    </div>
-                </div>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center; color: #4b5563; font-size: 10px; border: 1px dashed #2d3d52; border-radius: 4px; margin-top: 4px; background: #141b25;">
+                Espacio Libre
             </div>
         </div>
+        
     </div>
 
 
+      
+    </div>
+
+
+       <!-- BOLETO DE ENTRADA CON CABECERA ALINEADA MATEMÁTICAMENTE -->
     <div class="tarjeta-boleto">
         <div class="cabecera-boleto">
-            <div class="cell-p">#</div>
-            <div class="cell-chk">E8</div>
-            <div style="flex: 2; text-align: left; padding-left: 4px;">Partido / Equipos</div>
-            <div style="width: 140px; text-align: center; color:#38bdf8;">Cuotas (1 - X - 2)</div>
-            <div style="width: 80px; text-align: center; color:#e2e8f0;">Pronóstico</div>
-            <div class="cell-info-cuota" style="width:40px; color:#22c55e;">Base</div>
-            <div class="cell-info-cuota" style="width:40px; color:#fb923c;">Difícil</div>
+            <div class="header-p">#</div>
+            <div class="header-chk">E8</div>
+            <div class="header-equipos">Partido / Equipos</div>
+            <div class="header-cuotas" style="color: #38bdf8;">Cuotas (1 - X - 2)</div>
+            <div class="header-prono">Pronóstico</div>
+            <div class="header-base" style="color: #22c55e;">Base</div>
+            <div class="header-dif" style="color: #fb923c;">Difícil</div>
         </div>
         <div id="contenedor-partidos"></div>
     </div>
+
 
     <div class="tabla-contenedor">
         <table>
@@ -257,171 +408,7 @@ function seleccionarFalloVisual(num) {
 // Variable global para almacenar los totales acumulados por cada columna vertical
 let totalesVerticalesPartidos = Array(14).fill(null).map(() => ({ unos: 0, equis: 0, doses: 0 }));
 
-function calcularCombinacionE8() {
-    const matriz = [];
-    let contadorChecks = 0;
-
-    for (let i = 0; i < 14; i++) {
-        const checked = document.getElementById(`e8_${i}`).checked;
-        const rawProno = document.getElementById(`pro_${i}`).value;
-        // CORRECCIÓN: Guardamos la cadena de texto original (ej: "1", "1X") para medir su longitud real
-        const valueProno = rawProno.toUpperCase().match(/[1X2]/g) || ["1"];
-        const sBase = document.getElementById(`base_${i}`).innerText.trim();
-        const sDif = document.getElementById(`dif_${i}`).innerText.trim();
-        
-        if (checked) contadorChecks++;
-        matriz.push({ idx: i, esE8: checked, prono: valueProno, pronoTexto: rawProno, base: sBase, dif: sDif });
-    }
-
-    if (contadorChecks < 8) {
-        alert("¡Error! Tienes que marcar al menos 8 partidos con el check azul.");
-        return;
-    }
-
-    const huecosRequeridos = contadorChecks - 8;
-    const partidosSeleccionados = matriz.filter(p => p.esE8);
-
-    let universoSignosE8 = [[]];
-    for (let p of partidosSeleccionados) {
-        let temp = [];
-        for (let comb of universoSignosE8) {
-            for (let signo of p.prono) {
-                temp.push([...comb, { idxOriginal: p.idx, s: signo, pronoOriginal: p.prono, pronoTextoOriginal: p.pronoTexto, baseOriginal: p.base, difOriginal: p.dif }]);
-            }
-        }
-        universoSignosE8 = temp;
-    }
-
-    let combinacionesDeHuecos = [];
-    function permutarHuecos(arr, start) {
-        if (arr.length === huecosRequeridos) {
-            combinacionesDeHuecos.push([...arr]);
-            return;
-        }
-        for (let i = start; i < partidosSeleccionados.length; i++) {
-            arr.push(i);
-            permutarHuecos(arr, i + 1);
-            arr.pop();
-        }
-    }
-    permutarHuecos([], 0);
-
-    let listadoApuestasFiltradas = [];
-    const minUnos = parseInt(document.getElementById("minUnosInput").value) || 0;
-    const maxUnos = parseInt(document.getElementById("maxUnosInput").value) || 8;
-    const minBases = parseInt(document.getElementById("minBasesE8").value) || 0;
-    const maxBases = parseInt(document.getElementById("maxBasesE8").value) || 8;
-    const minDif = parseInt(document.getElementById("minDifE8").value) || 0;
-    const maxDif = parseInt(document.getElementById("maxDifE8").value) || 8;
-
-    universoSignosE8.forEach(colSignos => {
-        combinacionesDeHuecos.forEach(indicesDeHueco => {
-            
-            let fallosEnFijos = 0;
-            let unosEnEstaCombinacion = 0;
-            let basesE8 = 0;
-            let difE8 = 0;
-            
-            let hileraApuesta = colSignos.map(item => item.s);
-
-            indicesDeHueco.forEach(idH => {
-                hileraApuesta[idH] = "_";
-            });
-
-            colSignos.forEach((item, posicionInterna) => {
-                let signoFinal = hileraApuesta[posicionInterna];
-                if (signoFinal !== "_") {
-                    if (signoFinal === "1") unosEnEstaCombinacion++;
-                    if (signoFinal === item.baseOriginal) basesE8++;
-                    if (signoFinal === item.difOriginal) difE8++;
-
-                    // CORRECCIÓN: Comparamos usando la longitud del texto guardado para identificar los Fijos Puros
-                    if (item.pronoTextoOriginal.length === 1 && signoFinal !== item.pronoTextoOriginal) {
-                        fallosEnFijos++;
-                    }
-                }
-            });
-
-            if (unosEnEstaCombinacion < minUnos || unosEnEstaCombinacion > maxUnos) return;
-            if (basesE8 < minBases || basesE8 > maxBases) return;
-            if (difE8 < minDif || difE8 > maxDif) return;
-
-            if (fallosEnFijos <= fallosPermitidosGlobal) {
-                let columna14Plana = new Array(14).fill("_");
-                partidosSeleccionados.forEach((p, idx) => {
-                    columna14Plana[p.idx] = hileraApuesta[idx];
-                });
-                
-                matriz.forEach(p => {
-                    if (!p.esE8) columna14Plana[p.idx] = "_";
-                });
-
-                listadoApuestasFiltradas.push({
-                    columna: columna14Plana,
-                    fallos: fallosEnFijos,
-                    unos: unosEnEstaCombinacion,
-                    bases: basesE8,
-                    dif: difE8
-                });
-            }
-        });
-    });
-
-    let unicasMap = new Map();
-    listadoApuestasFiltradas.forEach(item => {
-        let clave = item.columna.join("");
-        if (!unicasMap.has(clave)) unicasMap.set(clave, item);
-    });
-    apuestasGeneradas = Array.from(unicasMap.values());
-
-    // RECALCULAR CONTADORES VERTICALES POR COLUMNA
-    totalesVerticalesPartidos = Array(14).fill(null).map(() => ({ unos: 0, equis: 0, doses: 0 }));
-    apuestasGeneradas.forEach(ap => {
-        ap.columna.forEach((signo, idx) => {
-            if (signo === "1") totalesVerticalesPartidos[idx].unos++;
-            if (signo === "X") totalesVerticalesPartidos[idx].equis++;
-            if (signo === "2") totalesVerticalesPartidos[idx].doses++;
-        });
-    });
-
-    document.getElementById("stFiltrado").innerText = apuestasGeneradas.length;
-    renderizarTablaResultados(new Array(14).fill("")); 
-}
-
-
-
-
-
-// Variables de estado globales que sustituyen a los antiguos cuadros de texto (Inputs)
-let filtroValores = {
-    minUnos: 3, maxUnos: 6,
-    minBases: 3, maxBases: 6,
-    minDif: 0, maxDif: 3
-};
-
-// Genera dinámicamente los botones del 0 al 8 para cada filtro en la interfaz
-function crearTecladosFiltros() {
-    const ids = ["minUnos", "maxUnos", "minBases", "maxBases", "minDif", "maxDif"];
-    ids.forEach(id => {
-        const contenedor = document.getElementById(`btn-${id}`);
-        if (!contenedor) return;
-        contenedor.innerHTML = "";
-        for (let i = 0; i <= 8; i++) {
-            let claseActiva = (filtroValores[id] === i) ? "active" : "";
-            contenedor.innerHTML += `<button class="num-btn ${claseActiva}" onclick="cambiarValorFiltro('${id}', ${i})">${i}</button>`;
-        }
-    });
-}
-
-// Gestiona el clic en los botones de filtros, cambia la clase visual y refresca la variable
-function cambiarValorFiltro(propiedad, valor) {
-    filtroValores[propiedad] = valor;
-    const btns = document.getElementById(`btn-${propiedad}`).getElementsByClassName("num-btn");
-    for (let b of btns) b.classList.remove("active");
-    btns[valor].classList.add("active");
-}
-
-// Motor dinámico que lee los valores seleccionados en las botoneras interactivas
+// Motor dinámico que lee los valores seleccionados, aplica filtros, cobertura slider y limpia duplicados
 function calcularCombinacionE8() {
     const matriz = [];
     let contadorChecks = 0;
@@ -472,7 +459,177 @@ function calcularCombinacionE8() {
 
     let listadoApuestasFiltradas = [];
     
-    // El motor ahora lee directamente desde nuestro objeto de botones del 0 al 8
+    const minUnos = filtroValores.minUnos; const maxUnos = filtroValores.maxUnos;
+    const minBases = filtroValores.minBases; const maxBases = filtroValores.maxBases;
+    const minDif = filtroValores.minDif; const maxDif = filtroValores.maxDif;
+
+    universoSignosE8.forEach(colSignos => {
+        combinacionesDeHuecos.forEach(indicesDeHueco => {
+            let fallosEnFijos = 0; let unosEnEstaCombinacion = 0; let basesE8 = 0; let difE8 = 0;
+            let hileraApuesta = colSignos.map(item => item.s);
+
+            indicesDeHueco.forEach(idH => { hileraApuesta[idH] = "_"; });
+
+            colSignos.forEach((item, posicionInterna) => {
+                let signoFinal = hileraApuesta[posicionInterna];
+                if (signoFinal !== "_") {
+                    if (signoFinal === "1") unosEnEstaCombinacion++;
+                    if (signoFinal === item.baseOriginal) basesE8++;
+                    if (signoFinal === item.difOriginal) difE8++;
+                    if (item.pronoTextoOriginal.length === 1 && signoFinal !== item.pronoTextoOriginal) {
+                        fallosEnFijos++;
+                    }
+                }
+            });
+
+            if (unosEnEstaCombinacion < minUnos || unosEnEstaCombinacion > maxUnos) return;
+            if (basesE8 < minBases || basesE8 > maxBases) return;
+            if (difE8 < minDif || difE8 > maxDif) return;
+
+            if (fallosEnFijos <= fallosPermitidosGlobal) {
+                let columna14Plana = new Array(14).fill("_");
+                partidosSeleccionados.forEach((p, idx) => { columna14Plana[p.idx] = hileraApuesta[idx]; });
+                matriz.forEach(p => { if (!p.esE8) columna14Plana[p.idx] = "_"; });
+
+                listadoApuestasFiltradas.push({
+                    columna: columna14Plana, fallos: fallosEnFijos, unos: unosEnEstaCombinacion, bases: basesE8, dif: difE8
+                });
+            }
+        });
+    });
+
+    // 1. Limpieza estricta de redundancias duplicadas en memoria
+    let unicasMap = new Map();
+    listadoApuestasFiltradas.forEach(item => {
+        let clave = item.columna.join("");
+        if (!unicasMap.has(clave)) unicasMap.set(clave, item);
+    });
+    
+    let listaUnicas = Array.from(unicasMap.values());
+
+    // 2. APLICACIÓN DEL RECORTE POR PORCENTAJE DEL SLIDER COBERTURA
+    const porcentajeCobertura = parseInt(document.getElementById("sliderCobertura").value) || 100;
+
+    if (porcentajeCobertura < 100 && listaUnicas.length > 0) {
+        let cantidadReducida = Math.round(listaUnicas.length * (porcentajeCobertura / 100));
+        if (cantidadReducida < 1) cantidadReducida = 1;
+
+        // Desordenamos aleatoriamente la lista para obtener una muestra representativa y homogénea
+        listaUnicas.sort(() => Math.random() - 0.5);
+        
+        // Recortamos el array quedándonos únicamente con la cantidad proporcional
+        listaUnicas = listaUnicas.slice(0, cantidadReducida);
+    }
+    
+    // Almacenamos el resultado definitivo en la variable global del programa
+    apuestasGeneradas = listaUnicas;
+
+    // 3. RECALCULAR LOS TOTALES ACUMULADOS VERTICALES POR COLUMNA (BASE A LAS APUESTAS FINALES)
+    totalesVerticalesPartidos = Array(14).fill(null).map(() => ({ unos: 0, equis: 0, doses: 0 }));
+    apuestasGeneradas.forEach(ap => {
+        ap.columna.forEach((signo, idx) => {
+            if (signo === "1") totalesVerticalesPartidos[idx].unos++;
+            if (signo === "X") totalesVerticalesPartidos[idx].equis++;
+            if (signo === "2") totalesVerticalesPartidos[idx].doses++;
+        });
+    });
+
+    // Actualizar indicador visual de apuestas filtradas en la barra superior
+    document.getElementById("stFiltrado").innerText = apuestasGeneradas.length;
+    
+    // Pintar la tabla limpia sin escrutinio activo inicial
+    renderizarTablaResultados(new Array(14).fill("")); 
+}
+
+function actualizarTextoCobertura(valor) {
+    document.getElementById("textoCobertura").innerText = valor + "%";
+}
+
+
+
+
+
+
+
+// Variables de estado globales que sustituyen a los antiguos cuadros de texto (Inputs)
+let filtroValores = {
+    minUnos: 3, maxUnos: 6,
+    minBases: 3, maxBases: 6,
+    minDif: 0, maxDif: 3
+};
+
+// ESTA FUNCIÓN OBLIGA A CREAR LOS BOTONES DEL 0 AL 8 EN TU CONFIGURACIÓN DE CUATRO COLUMNAS
+function crearTecladosFiltros() {
+    const ids = ["minUnos", "maxUnos", "minBases", "maxBases", "minDif", "maxDif"];
+    ids.forEach(id => {
+        const contenedor = document.getElementById(`btn-${id}`);
+        if (!contenedor) return; // Control de seguridad por si no encuentra el ID
+        contenedor.innerHTML = "";
+        for (let i = 0; i <= 8; i++) {
+            let claseActiva = (filtroValores[id] === i) ? "active" : "";
+            contenedor.innerHTML += `<button class="num-btn ${claseActiva}" onclick="cambiarValorFiltro('${id}', ${i})">${i}</button>`;
+        }
+    });
+}
+
+function cambiarValorFiltro(propiedad, valor) {
+    filtroValores[propiedad] = valor;
+    const btns = document.getElementById(`btn-${propiedad}`).getElementsByClassName("num-btn");
+    for (let b of btns) b.classList.remove("active");
+    btns[valor].classList.add("active");
+}
+
+// Motor combinatorio corregido con recorte porcentual secuencial estricto
+function calcularCombinacionE8() {
+    const matriz = [];
+    let contadorChecks = 0;
+
+    for (let i = 0; i < 14; i++) {
+        const checked = document.getElementById(`e8_${i}`).checked;
+        const rawProno = document.getElementById(`pro_${i}`).value;
+        const valueProno = rawProno.toUpperCase().match(/[1X2]/g) || ["1"];
+        const sBase = document.getElementById(`base_${i}`).innerText.trim();
+        const sDif = document.getElementById(`dif_${i}`).innerText.trim();
+        
+        if (checked) contadorChecks++;
+        matriz.push({ idx: i, esE8: checked, prono: valueProno, pronoTexto: rawProno, base: sBase, dif: sDif });
+    }
+
+    if (contadorChecks < 8) {
+        alert("¡Error! Tienes que marcar al menos 8 partidos con el check azul.");
+        return;
+    }
+
+    const huecosRequeridos = contadorChecks - 8;
+    const partidosSeleccionados = matriz.filter(p => p.esE8);
+
+    let universoSignosE8 = [[]];
+    for (let p of partidosSeleccionados) {
+        let temp = [];
+        for (let comb of universoSignosE8) {
+            for (let signo of p.prono) {
+                temp.push([...comb, { idxOriginal: p.idx, s: signo, pronoOriginal: p.prono, pronoTextoOriginal: p.pronoTexto, baseOriginal: p.base, difOriginal: p.dif }]);
+            }
+        }
+        universoSignosE8 = temp;
+    }
+
+    let combinacionesDeHuecos = [];
+    function permutarHuecos(arr, start) {
+        if (arr.length === huecosRequeridos) {
+            combinacionesDeHuecos.push([...arr]);
+            return;
+        }
+        for (let i = start; i < partidosSeleccionados.length; i++) {
+            arr.push(i);
+            permutarHuecos(arr, i + 1);
+            arr.pop();
+        }
+    }
+    permutarHuecos([], 0);
+
+    let listadoApuestasFiltradas = [];
+    
     const minUnos = filtroValores.minUnos; const maxUnos = filtroValores.maxUnos;
     const minBases = filtroValores.minBases; const maxBases = filtroValores.maxBases;
     const minDif = filtroValores.minDif; const maxDif = filtroValores.maxDif;
@@ -517,8 +674,24 @@ function calcularCombinacionE8() {
         let clave = item.columna.join("");
         if (!unicasMap.has(clave)) unicasMap.set(clave, item);
     });
-    apuestasGeneradas = Array.from(unicasMap.values());
+    
+    let listaUnicas = Array.from(unicasMap.values());
 
+    // --- CORRECCIÓN FIJA DEL RECORTE PORCENTUAL ---
+    const porcentajeCobertura = parseInt(document.getElementById("sliderCobertura").value) || 100;
+
+    if (porcentajeCobertura < 100 && listaUnicas.length > 0) {
+        // Determinamos el número exacto de filas a conservar de forma matemática estricta
+        let cantidadReducida = Math.floor(listaUnicas.length * (porcentajeCobertura / 100));
+        if (cantidadReducida < 1) cantidadReducida = 1;
+        
+        // Cortamos el listado directamente sin funciones de desorden aleatorio para evitar bucles repetitivos
+        listaUnicas = listaUnicas.slice(0, cantidadReducida);
+    }
+    
+    apuestasGeneradas = listaUnicas;
+
+    // RECALCULAR LOS TOTALES ACUMULADOS VERTICALES EN BASE AL NUEVO RECORTE
     totalesVerticalesPartidos = Array(14).fill(null).map(() => ({ unos: 0, equis: 0, doses: 0 }));
     apuestasGeneradas.forEach(ap => {
         ap.columna.forEach((signo, idx) => {
@@ -531,6 +704,9 @@ function calcularCombinacionE8() {
     document.getElementById("stFiltrado").innerText = apuestasGeneradas.length;
     renderizarTablaResultados(new Array(14).fill("")); 
 }
+
+
+
 // Dibuja las apuestas aplicando colores y tamaño de letra grande (15px) en signos y totales
 function renderizarTablaResultados(colGanadora) {
     const tbody = document.getElementById("cuerpoTabla");
@@ -614,7 +790,7 @@ function renderizarTablaResultados(colGanadora) {
     });
     tbody.innerHTML = htmlBuffer.join("");
 }
-// Comprueba los aciertos, clasifica por categorías de premios y ordena de mayor a menor éxito
+// Comprueba los aciertos, rellena la Columna 3 y ordena el listado de mayor a menor premio
 function escrutarApuestasCalculadas() {
     let ganStr = document.getElementById("columnaGanadoraInput").value.trim().toUpperCase();
     if (ganStr.length !== 14 || !/^[1X2]+$/.test(ganStr)) {
@@ -644,63 +820,81 @@ function escrutarApuestasCalculadas() {
         }
     }
 
-    document.getElementById("sgUnos").innerText = `U: ${unosGanadora}`;
-    document.getElementById("sgBases").innerText = `B: ${basesGanadora}`;
-    document.getElementById("sgDif").innerText = `D: ${difGanadora}`;
-    document.getElementById("sge8Unos").innerText = `U: ${unosE8Ganadora}`;
-    document.getElementById("sge8Bases").innerText = `B: ${basesE8Ganadora}`;
-    document.getElementById("sge8Dif").innerText = `D: ${difE8Ganadora}`;
+    // Inyectar estadísticas de signos en la Columna 3
+    document.getElementById("sgUnos").innerText = `U: ${unosGanadora} | B: ${basesGanadora} | D: ${difGanadora}`;
+    document.getElementById("sgBases").style.display = "none"; 
+    document.getElementById("sgDif").style.display = "none"; 
 
-    // 2. Inicialización de los casilleros de premios
+    document.getElementById("sge8Unos").innerText = `U: ${unosE8Ganadora} | B: ${basesE8Ganadora} | D: ${difE8Ganadora}`;
+    document.getElementById("sge8Bases").style.display = "none";
+    document.getElementById("sge8Dif").style.display = "none";
+
+    // 2. Inicialización limpia de las matrices de premios
     let contadoresQuiniela = { 14: 0, 13: 0, 12: 0, 11: 0, 10: 0 };
     let contadoresElige8 = { 8: 0, 7: 0, 6: 0, 5: 0, 4: 0 };
 
     apuestasGeneradas.forEach(ap => {
-        let aciertosQuinielaCompleta = 0; let aciertosElige8Activo = 0;
+        let aciertosQuinielaCompleta = 0; 
+        let aciertosElige8Activo = 0;
+
         ap.columna.forEach((signo, idx) => {
-            if (signo !== "_" && signo === colGanadoraCampos[idx]) aciertosQuinielaCompleta++;
-            if (signo !== "_" && signo === colGanadoraCampos[idx]) aciertosElige8Activo++;
+            if (signo !== "_" && signo === colGanadoraCampos[idx]) {
+                aciertosQuinielaCompleta++;
+                aciertosElige8Activo++;
+            }
         });
 
         ap.aciertosTemporales = aciertosElige8Activo;
+
         if (contadoresQuiniela[aciertosQuinielaCompleta] !== undefined) contadoresQuiniela[aciertosQuinielaCompleta]++;
         if (contadoresElige8[aciertosElige8Activo] !== undefined) contadoresElige8[aciertosElige8Activo]++;
     });
 
-    // 3. Pintar los contadores numéricos de premios en pantalla
-    for(let k in contadoresQuiniela) { 
-        if(document.getElementById(`pq${k}`)) document.getElementById(`pq${k}`).innerText = contadoresQuiniela[k]; 
+    // 3. Inyectar los valores enteros numéricos exactos en sus cajas individuales de la Columna 3
+    for (let k in contadoresQuiniela) { 
+        if (document.getElementById(`pq${k}`)) {
+            document.getElementById(`pq${k}`).innerText = contadoresQuiniela[k];
+        } 
     }
-    document.getElementById(`pe8`).innerText = contadoresElige8[8];
-    document.getElementById(`pe7`).innerText = contadoresElige8[7];
-    document.getElementById(`pe6`).innerText = contadoresElige8[6];
-    document.getElementById(`pe5`).innerText = contadoresElige8[5];
-    document.getElementById(`pe4`).innerText = contadoresElige8[4];
+    
+    for (let e in contadoresElige8) {
+        if (document.getElementById(`pe${e}`)) {
+            document.getElementById(`pe${e}`).innerText = contadoresElige8[e];
+        }
+    }
 
-    document.getElementById("statsGanadora").style.display = "flex";
+    // Forzar la ordenación de las filas de la tabla de mayor a menor acierto
     apuestasGeneradas.sort((a, b) => b.aciertosTemporales - a.aciertosTemporales);
     renderizarTablaResultados(colGanadoraCampos);
 }
 
-// GESTIÓN JSON: Guarda las marcas, configuraciones de cuotas y los nuevos botones interactivos pulsados
+
+// GESTIÓN JSON: Guarda absolutamente TODOS los datos: botones del 0-8, cuotas, checks y pronósticos múltiples
 function guardarArchivo() {
     const config = {
         filtros: {
             fallosPermitidos: fallosPermitidosGlobal,
             filtroBotones: filtroValores,
-            ganadora: document.getElementById("columnaGanadoraInput").value,
-            statsVisibles: document.getElementById("statsGanadora").style.display
+            jornada: document.getElementById("selectJornada") ? document.getElementById("selectJornada").value : "1",
+            cobertura: document.getElementById("sliderCobertura") ? document.getElementById("sliderCobertura").value : "100",
+            ganadora: document.getElementById("columnaGanadoraInput").value
         },
         partidos: []
     };
 
     for (let i = 0; i < 14; i++) {
+        // Capturamos el nombre actual del partido por si lo has editado con el botón Crear Quiniela
+        const elPartido = document.getElementById(`nom_partido_${i}`);
+        const nombrePartidoActual = elPartido ? elPartido.innerText : nombresDefecto[i];
+
         config.partidos.push({
+            nombre: nombrePartidoActual,
             e8: document.getElementById(`e8_${i}`).checked,
             c1: document.getElementById(`c1_${i}`).value,
             cX: document.getElementById(`cX_${i}`).value,
             c2: document.getElementById(`c2_${i}`).value,
-            prono: document.getElementById(`pro_${i}`).value
+            // CORRECCIÓN CLAVE: Extraemos el valor del elemento <select> desplegable de forma limpia
+            prono: document.getElementById(`pro_${i}`).value 
         });
     }
 
@@ -713,7 +907,7 @@ function guardarArchivo() {
     downloadAnchor.remove();
 }
 
-// GESTIÓN JSON: Abre el archivo, restaura los partidos y enciende las luces del botón activo correcto
+// GESTIÓN JSON: Abre el archivo y reconstruye la sesión completa (Botoneras 0-8, equipos, slider, cuotas y tabla)
 function cargarArchivo(event) {
     const input = event.target;
     const reader = new FileReader();
@@ -722,42 +916,64 @@ function cargarArchivo(event) {
         try {
             const config = JSON.parse(reader.result);
             
-            if(config.filtros) {
+            // 1. Restaurar Filtros y Botoneras Superiores
+            if (config.filtros) {
                 seleccionarFalloVisual(config.filtros.fallosPermitidos || 0);
                 document.getElementById("columnaGanadoraInput").value = config.filtros.ganadora || "11111111111111";
                 
-                // Cargamos el estado interno de los filtros guardados
-                if(config.filtros.filtroBotones) {
+                if (config.filtros.jornada && document.getElementById("selectJornada")) {
+                    document.getElementById("selectJornada").value = config.filtros.jornada;
+                }
+                if (config.filtros.cobertura && document.getElementById("sliderCobertura")) {
+                    document.getElementById("sliderCobertura").value = config.filtros.cobertura;
+                    document.getElementById("textoCobertura").innerText = config.filtros.cobertura + "%";
+                }
+                if (config.filtros.filtroBotones) {
                     filtroValores = config.filtros.filtroBotones;
                 }
-                // Redibujamos las botoneras superiores aplicando las clases active correctas
-                crearTecladosFiltros();
+                crearTecladosFiltros(); // Enciende las luces azules correspondientes del 0 al 8
             }
 
-            if(config.partidos && config.partidos.length === 14) {
-                for(let i=0; i<14; i++) {
+            // 2. Restaurar Partidos, Cuotas y Desplegables de Pronóstico
+            if (config.partidos && config.partidos.length === 14) {
+                for (let i = 0; i < 14; i++) {
                     const p = config.partidos[i];
+                    
+                    // Restauramos el nombre del partido (por si lo editaste)
+                    if (p.nombre && document.getElementById(`nom_partido_${i}`)) {
+                        document.getElementById(`nom_partido_${i}`).innerText = p.nombre;
+                    }
+                    
                     document.getElementById(`e8_${i}`).checked = p.e8;
                     document.getElementById(`c1_${i}`).value = p.c1;
                     document.getElementById(`cX_${i}`).value = p.cX;
                     document.getElementById(`c2_${i}`).value = p.c2;
-                    document.getElementById(`pro_${i}`).value = p.prono;
-                    recalcularCuotasPartido(i);
+                    
+                    // Sincronizamos el selector desplegable con el pronóstico múltiple del JSON
+                    if (p.prono !== undefined) {
+                        document.getElementById(`pro_${i}`).value = p.prono;
+                    } else if (p.pro !== undefined) {
+                        document.getElementById(`pro_${i}`).value = p.pro;
+                    }
+                    
+                    recalcularCuotasPartido(i); // Vuelve a calcular Base y Difícil automáticamente
                 }
             }
 
+            // 3. Forzar al motor a realizar de inmediato los cálculos en pantalla
             calcularCombinacionE8();
-            if(config.filtros && config.filtros.statsVisibles && config.filtros.statsVisibles !== "none") {
-                escrutarApuestasCalculadas();
-            }
-            alert("¡Mesa de trabajo y botones JSON restaurados al 100%!");
+            escrutarApuestasCalculadas();
+            alert("¡Mesa de trabajo restaurada al 100% con éxito!");
         } catch (e) {
             alert("Error al procesar el archivo JSON.");
         }
     };
     
-    if(input.files && input.files[0]) { reader.readAsText(input.files[0]); }
+    if (input.files && input.files[0]) { 
+        reader.readAsText(input.files[0]); 
+    }
 }
+
 
 // Inicialización de arranque unificada para levantar el boleto y los teclados del 0 al 8
 function inicializarMesaTrabajoCompleta() {
@@ -765,10 +981,188 @@ function inicializarMesaTrabajoCompleta() {
     crearTecladosFiltros();
 }
 
+// Abre la ventana e introduce los nombres actuales para poder editarlos
+function abrirCreadorQuiniela() {
+    const contenedor = document.getElementById("lista-inputs-partidos");
+    contenedor.innerHTML = "";
+    
+    for (let i = 0; i < 14; i++) {
+        // Buscamos el nombre actual que tenga el partido en pantalla
+        const nombreActual = document.getElementById(`nom_partido_${i}`) ? document.getElementById(`nom_partido_${i}`).innerText : nombresDefecto[i];
+        contenedor.innerHTML += `
+            <div style="display: flex; gap: 6px; align-items: center;">
+                <span style="color: #38bdf8; font-weight: bold; width: 20px; text-align: center;">${i+1}</span>
+                <input type="text" id="edit_partido_${i}" value="${nombreActual}" style="flex: 1; background: #141b25; color: white; border: 1px solid #3b4f6c; padding: 3px; font-size: 11px; border-radius: 4px;">
+            </div>
+        `;
+    }
+    document.getElementById("modalCreador").style.display = "flex";
+}
+
+function cerrarCreadorQuiniela() {
+    document.getElementById("modalCreador").style.display = "none";
+}
+
+// Aplica los nuevos nombres sobre la tabla manteniendo la lógica de cuotas y pronósticos
+function aplicarNuevaQuiniela() {
+    for (let i = 0; i < 14; i++) {
+        const nuevoNombre = document.getElementById(`edit_partido_${i}`).value.trim();
+        if (nuevoNombre !== "") {
+            // Actualizamos la etiqueta del nombre en el boleto
+            const elNombre = document.getElementById(`nom_partido_${i}`);
+            if (elNombre) elNombre.innerText = nuevoNombre;
+        }
+    }
+    cerrarCreadorQuiniela();
+    alert("¡Nombres de la quiniela actualizados con éxito!");
+}
+
+// MODIFICACIÓN DE REQUISITO: Ajustar inicializarBoleto para añadir la ID al texto del nombre
+function inicializarBoleto() {
+    const contenedor = document.getElementById("contenedor-partidos");
+    contenedor.innerHTML = "";
+    for (let i = 0; i < 14; i++) {
+        let checkInicial = (i < 10) ? "checked" : "";
+        let pronoInicial = "1";
+        if (i === 1) pronoInicial = "1X2"; 
+        if (i === 3) pronoInicial = "1X";  
+        if (i === 9) pronoInicial = "1X";  
+
+        const c = cuotasDefecto[i];
+
+        contenedor.innerHTML += `
+            <div class="fila-partido-pro">
+                <div class="cell-p">${i + 1}</div>
+                <div class="cell-chk"><input type="checkbox" id="e8_${i}" ${checkInicial}></div>
+                <!-- Añadida ID única para poder reescribir el partido dinámicamente -->
+                <div class="cell-equipos" id="nom_partido_${i}">${nombresDefecto[i]}</div>
+                <div style="display:flex; gap:4px; align-items:center; width:140px; justify-content:center;">
+                    <input type="number" step="0.1" id="c1_${i}" value="${c[0]}" class="input-cuota" onchange="recalcularCuotasPartido(${i})">
+                    <input type="number" step="0.1" id="cX_${i}" value="${c[1]}" class="input-cuota" onchange="recalcularCuotasPartido(${i})">
+                    <input type="number" step="0.1" id="c2_${i}" value="${c[2]}" class="input-cuota" onchange="recalcularCuotasPartido(${i})">
+                </div>
+                <div style="width: 80px; display:flex; justify-content:center;">
+                    <select id="pro_${i}" class="select-pro">
+                        <option value="1" ${pronoInicial==="1"?'selected':''}>1</option>
+                        <option value="X" ${pronoInicial==="X"?'selected':''}>X</option>
+                        <option value="2" ${pronoInicial==="2"?'selected':''}>2</option>
+                        <option value="1X" ${pronoInicial==="1X"?'selected':''}>1X</option>
+                        <option value="X2" ${pronoInicial==="X2"?'selected':''}>X2</option>
+                        <option value="12" ${pronoInicial==="12"?'selected':''}>12</option>
+                        <option value="1X2" ${pronoInicial==="1X2"?'selected':''}>1X2</option>
+                    </select>
+                </div>
+                <div class="cell-info-cuota" style="color:#22c55e; width:40px;" id="base_${i}">-</div>
+                <div class="cell-info-cuota" style="color:#fb923c; width:40px;" id="dif_${i}">-</div>
+            </div>
+        `;
+        recalcularCuotasPartido(i);
+    }
+}
+// Abre el formulario flotante y carga los nombres que tengan los partidos actualmente
+function abrirCreadorQuiniela() {
+    const contenedor = document.getElementById("lista-inputs-partidos");
+    if(!contenedor) return;
+    contenedor.innerHTML = "";
+    
+    for (let i = 0; i < 14; i++) {
+        const elPartido = document.getElementById(`nom_partido_${i}`);
+        const nombreActual = elPartido ? elPartido.innerText : nombresDefecto[i];
+        contenedor.innerHTML += `
+            <div style="display: flex; gap: 6px; align-items: center;">
+                <span style="color: #38bdf8; font-weight: bold; width: 20px; text-align: center;">${i+1}</span>
+                <input type="text" id="edit_partido_${i}" value="${nombreActual}" style="flex: 1; background: #141b25; color: white; border: 1px solid #3b4f6c; padding: 3px; font-size: 11px; border-radius: 4px; font-weight: bold;">
+            </div>
+        `;
+    }
+    document.getElementById("modalCreador").style.display = "flex";
+}
+
+function cerrarCreadorQuiniela() {
+    document.getElementById("modalCreador").style.display = "none";
+}
+
+// Guarda los nombres escritos en las casillas y los vuelca en la lista de partidos
+function aplicarNuevaQuiniela() {
+    for (let i = 0; i < 14; i++) {
+        const inputEditar = document.getElementById(`edit_partido_${i}`);
+        if (inputEditar) {
+            const nuevoNombre = inputEditar.value.trim();
+            if (nuevoNombre !== "") {
+                const elNombreBoleto = document.getElementById(`nom_partido_${i}`);
+                if (elNombreBoleto) elNombreBoleto.innerText = nuevoNombre;
+            }
+        }
+    }
+    cerrarCreadorQuiniela();
+}
+
+
+
+// BOTÓN 1: Descarga las combinaciones del Elige 8 tal cual están en la tabla (con sus huecos _)
+function descargarTXTElige8() {
+    if (apuestasGeneradas.length === 0) {
+        alert("⚠️ No hay combinaciones calculadas para descargar. Pulsa primero 'Calcular Elige 8'.");
+        return;
+    }
+
+    let contenidoTXT = "";
+    apuestasGeneradas.forEach(ap => {
+        // Unimos los 14 caracteres de la columna en una línea plana de texto
+        contenidoTXT += ap.columna.join("") + "\r\n";
+    });
+
+    const blob = new Blob([contenidoTXT], { type: "text/plain;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "combinaciones_elige8.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// BOTÓN 2: Rellena los huecos '_' de forma inteligente usando la Base de cada partido y descarga las 14 posiciones puras
+function descargarTXTQuinielaConBases() {
+    if (apuestasGeneradas.length === 0) {
+        alert("⚠️ No hay combinaciones calculadas para descargar. Pulsa primero 'Calcular Elige 8'.");
+        return;
+    }
+
+    // 1. Extraemos los signos Base actuales de los 14 partidos directamente desde la interfaz
+    let basesBoleto = [];
+    for (let p = 0; p < 14; p++) {
+        basesBoleto.push(document.getElementById(`base_${p}`).innerText.trim());
+    }
+
+    let contenidoTXT = "";
+    
+    // 2. Recorremos cada columna del Elige 8 analizando posición por posición
+    apuestasGeneradas.forEach(ap => {
+        let columna14Limpia = ap.columna.map((signo, idx) => {
+            // Si la casilla contiene un guion bajo, el sistema le inyecta el signo Base de ese partido
+            if (signo === "_") {
+                return basesBoleto[idx];
+            }
+            // Si tiene un signo real (1, X, 2), lo mantiene intacto
+            return signo;
+        });
+
+        contenidoTXT += columna14Limpia.join("") + "\r\n";
+    });
+
+    // 3. Empaquetamos en un documento de texto plano descargable (.txt)
+    const blob = new Blob([contenidoTXT], { type: "text/plain;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "quiniela_completa_con_bases.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+
+
 window.onload = inicializarMesaTrabajoCompleta;
 </script>
 </body>
 </html>
-
-
-
